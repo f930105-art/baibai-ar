@@ -369,6 +369,178 @@ html,body{overscroll-behavior:none}
 .step .d .note{display:block;margin-top:6px;font-size:11.5px;color:#8a7f74;
   padding-left:9px;border-left:2px solid #3d2c22}
 
+
+/* ---------- 廟宇參訪流程 ---------- */
+#journey{background:
+   radial-gradient(120% 60% at 50% -8%, #3a1a14 0%, transparent 58%),
+   radial-gradient(90% 55% at 50% 108%, #2a140f 0%, transparent 62%), var(--ink);
+  overflow-y:auto}
+.jy-in{margin:0 auto;width:100%;max-width:620px;padding-block:14px 110px;display:flex;flex-direction:column;gap:14px}
+.jy-top{display:flex;align-items:center;gap:10px}
+.jy-top h2{margin:0;font-family:var(--font-d);font-size:21px;font-weight:600;letter-spacing:.1em;color:var(--gold-hi);flex:1}
+.jy-pips{display:flex;gap:5px;margin-top:2px}
+.jy-pips i{flex:1;height:3px;border-radius:2px;background:#3d2c22;transition:background .25s}
+.jy-pips i.on{background:var(--gold)}
+.jy-pips i.done{background:var(--jade)}
+.jy-lead{margin:0;font-size:13.5px;line-height:1.85;color:var(--smoke-2)}
+.jy-lead b{color:var(--smoke);font-weight:500}
+
+.jgroup{display:flex;flex-direction:column;gap:8px}
+.jglab{font-size:11.5px;letter-spacing:.22em;color:#8a7f74;text-indent:.22em}
+.jrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.jcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:12px 6px 10px;min-width:0;text-align:center;
+  background:linear-gradient(180deg,rgba(52,37,29,.9),rgba(23,17,14,.9));
+  border:1px solid #3d2c22;border-radius:10px;
+  transition:border-color .18s,transform .1s,box-shadow .18s}
+.jcard:hover,.jcard:focus-visible{border-color:var(--gold)}
+.jcard:active{transform:scale(.97)}
+.jcard.on{border-color:var(--gold);box-shadow:0 0 20px -7px rgba(216,171,85,.85);
+  background:linear-gradient(180deg,rgba(74,54,36,.95),rgba(32,23,17,.95))}
+.jcard.on::after{content:"✓";position:absolute;top:5px;right:7px;font-size:11px;color:var(--gold-hi)}
+.jcard svg{width:34px;height:34px;display:block}
+.jcard .cn{font-size:13px;color:var(--smoke);line-height:1.3}
+.jcard .ce{font-size:10.5px;color:#8a7f74;line-height:1.3}
+.jcard[disabled]{opacity:.4;pointer-events:none}
+
+.jcount{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--smoke-2)}
+.jcount b{font-family:var(--font-d);font-size:26px;color:var(--gold-hi);font-weight:600}
+.jcount .odd{color:var(--jade)}
+.jcount .even{color:var(--verm)}
+
+.jfb{display:flex;gap:9px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.75;
+  border:1px solid;animation:jfbin .28s ease-out both}
+@keyframes jfbin{from{opacity:0;transform:translateY(6px)}}
+.jfb .fi{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+  font-size:11px;font-weight:700;margin-top:2px}
+.jfb.ok{border-color:rgba(78,133,120,.6);background:rgba(78,133,120,.12);color:#cfe3dd}
+.jfb.ok .fi{background:var(--jade);color:#0b0907}
+.jfb.warn{border-color:rgba(216,171,85,.55);background:rgba(216,171,85,.1);color:#f0e3c8}
+.jfb.warn .fi{background:var(--gold);color:#0b0907}
+.jfb b{color:#fff;font-weight:600}
+
+/* 門口示意 */
+.gate{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:2px}
+.gate .door{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px 11px;
+  background:linear-gradient(180deg,rgba(52,37,29,.9),rgba(23,17,14,.9));
+  border:1px solid #3d2c22;border-radius:10px;transition:border-color .18s,box-shadow .18s}
+.gate .door:hover{border-color:var(--gold)}
+.gate .door.on{border-color:var(--gold);box-shadow:0 0 20px -7px rgba(216,171,85,.85)}
+.gate .door svg{width:52px;height:60px}
+.gate .dn{font-family:var(--font-d);font-size:15px;color:var(--gold-hi);letter-spacing:.08em}
+.gate .de{font-size:10.5px;color:#8a7f74}
+.gate .dside{font-size:10.5px;color:var(--smoke-2);letter-spacing:.1em}
+.facing{font-size:11px;letter-spacing:.16em;color:#6d645c;text-align:center;margin:0}
+
+/* 門檻 */
+.sill{position:relative;height:110px;border:1px solid #3d2c22;border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,#1d130e,#120a07)}
+.sill svg{position:absolute;inset:0;width:100%;height:100%}
+.sillbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* 動線排序 */
+.jroute{display:flex;flex-direction:column;gap:7px}
+.jstop{display:flex;align-items:center;gap:11px;padding:11px 13px;text-align:left;
+  background:linear-gradient(180deg,rgba(52,37,29,.9),rgba(23,17,14,.9));
+  border:1px solid #3d2c22;border-radius:10px;transition:border-color .18s,opacity .2s}
+.jstop:hover{border-color:var(--gold)}
+.jstop .num{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-d);font-size:13px;border:1px solid #4a382c;color:#6d645c}
+.jstop.on{border-color:var(--gold)}
+.jstop.on .num{background:var(--gold);border-color:var(--gold);color:#0b0907;font-weight:700}
+.jstop .sn{font-size:14px;color:var(--smoke)}
+.jstop .se{font-size:10.5px;color:#8a7f74}
+.jstop.bad{border-color:var(--verm)}
+.jstop.bad .num{background:var(--verm);border-color:var(--verm);color:#fff}
+
+.jy-foot{position:fixed;left:0;right:0;bottom:0;z-index:6;
+  padding:10px max(16px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,rgba(11,9,7,0),rgba(11,9,7,.93) 34%);
+  display:flex;gap:9px;justify-content:center}
+.jy-foot .jb{flex:1;max-width:220px;padding:13px 16px;border-radius:10px;font-size:14.5px;
+  letter-spacing:.1em;border:1px solid #4a382c;color:var(--smoke-2);
+  background:linear-gradient(180deg,rgba(52,37,29,.95),rgba(23,17,14,.95))}
+.jy-foot .jb.primary{border-color:var(--gold);color:#241a10;font-weight:600;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold))}
+.jy-foot .jb[disabled]{opacity:.38;pointer-events:none}
+.jy-note{font-size:11px;line-height:1.8;color:#6d645c;text-align:center;margin:2px 0 0}
+
+/* 講解面板 */
+.jteach{border-left:2px solid var(--gold);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:9px}
+.jteach p{margin:0;font-size:13.5px;line-height:1.85;color:var(--smoke-2)}
+.jteach b{color:var(--gold-hi);font-weight:500}
+.jtry{margin-top:16px;font-size:11.5px;letter-spacing:.26em;color:var(--gold);text-indent:.26em}
+.jhelp{margin:6px 0 0;font-size:11.5px;color:#6d645c;text-align:center}
+
+/* 廟宇立面 */
+.facade{border:1px solid #3d2c22;border-radius:10px;overflow:hidden;background:#1c1009;margin-top:4px}
+.facade svg{display:block;width:100%;height:auto}
+.facade .bay{cursor:pointer}
+.facade .bay rect{transition:fill .18s,stroke .18s}
+.baylab{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:7px}
+.baylab span{text-align:center;font-size:12px;padding:6px 2px;border-radius:7px;
+  border:1px solid #3d2c22;color:#8a7f74;background:rgba(36,26,21,.6)}
+.baylab span.on{border-color:var(--gold);color:var(--gold-hi)}
+
+/* 關卡導覽列 */
+.jnav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:2px}
+.jnav button{display:flex;align-items:center;gap:7px;padding:8px 9px;text-align:left;
+  border:1px solid #3d2c22;border-radius:8px;background:rgba(36,26,21,.55);
+  transition:border-color .18s,opacity .2s}
+.jnav button .k{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-d);font-size:11px;border:1px solid #4a382c;color:#8a7f74}
+.jnav button .l{font-size:11.5px;color:#8a7f74;line-height:1.25;min-width:0}
+.jnav button.done .k{background:var(--jade);border-color:var(--jade);color:#0b0907}
+.jnav button.done .l{color:var(--smoke-2)}
+.jnav button.cur{border-color:var(--gold);background:rgba(74,54,36,.6)}
+.jnav button.cur .k{background:var(--gold);border-color:var(--gold);color:#0b0907;font-weight:700}
+.jnav button.cur .l{color:var(--gold-hi)}
+.jnav button[disabled]{opacity:.32;pointer-events:none}
+
+/* 分頁 */
+.jtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.jtabs button{padding:11px 8px;border:1px solid #3d2c22;border-radius:9px;
+  background:rgba(36,26,21,.6);color:var(--smoke-2);font-size:14px;letter-spacing:.06em}
+.jtabs button .te{display:block;font-size:10.5px;color:#6d645c;margin-top:2px}
+.jtabs button.on{border-color:var(--gold);color:var(--gold-hi);background:rgba(74,54,36,.7)}
+.jtabs button.on .te{color:var(--gold)}
+
+/* 步驟卡 */
+.sprog{display:flex;gap:5px;margin:14px 0 10px}
+.sprog i{flex:1;height:3px;border-radius:2px;background:#3d2c22}
+.sprog i.on{background:var(--gold)}
+.scard{background:linear-gradient(180deg,rgba(52,37,29,.85),rgba(23,17,14,.9));
+  border:1px solid #3d2c22;border-radius:11px;padding:18px 18px 16px;
+  animation:jfbin .25s ease-out both}
+.scard .sno{font-size:11px;letter-spacing:.2em;color:var(--gold);text-indent:.2em}
+.scard h4{margin:6px 0 2px;font-family:var(--font-d);font-size:20px;font-weight:600;color:var(--gold-hi);letter-spacing:.05em}
+.scard .sh-e{font-size:11.5px;color:#8a7f74;margin-bottom:10px}
+.scard p{margin:0 0 7px;font-size:13.5px;line-height:1.8;color:var(--smoke)}
+.scard p.en{color:#8a7f74;font-size:12.5px;margin-bottom:0}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.sbtns button{padding:11px;border:1px solid #4a382c;border-radius:9px;color:var(--smoke-2);font-size:13.5px;
+  background:linear-gradient(180deg,rgba(52,37,29,.9),rgba(23,17,14,.9))}
+.sbtns button[disabled]{opacity:.35;pointer-events:none}
+
+/* 首頁主要入口 */
+.hero{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;
+  padding:19px 20px 17px;text-align:left;border-radius:13px;
+  border:1px solid var(--gold);
+  background:linear-gradient(180deg,rgba(88,64,38,.95),rgba(34,24,17,.95));
+  box-shadow:0 0 34px -10px rgba(216,171,85,.75);
+  transition:transform .12s,box-shadow .2s}
+.hero:active{transform:scale(.985)}
+.hero .hero-k{font-size:11.5px;letter-spacing:.24em;color:var(--gold);text-indent:.24em}
+.hero .hero-t{font-family:var(--font-d);font-size:25px;font-weight:600;letter-spacing:.1em;
+  color:var(--gold-hi);margin-top:3px}
+.hero .hero-d{font-size:13px;line-height:1.7;color:var(--smoke);margin-top:7px}
+.hero .hero-m{font-size:11.5px;color:#9b8e80;margin-top:6px}
+.hero .hero-go{align-self:flex-end;margin-top:-16px;font-size:20px;color:var(--gold)}
+
+.orline{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0}
+.orline::before,.orline::after{content:"";flex:1;height:1px;background:#3d2c22}
+.orline span{font-size:11px;letter-spacing:.24em;color:#6d645c;text-indent:.24em}
+.sech{width:100%;margin:0;font-size:13px;letter-spacing:.1em;color:var(--smoke-2);text-align:center}
 </style>
 
 <div class="shell">
@@ -381,6 +553,15 @@ html,body{overscroll-behavior:none}
         <span class="lantern l"></span><h1>掌心香火</h1><span class="lantern r"></span>
       </div>
       <p class="tag" id="tagline"></p>
+      <button class="hero" id="bJourney">
+        <span class="hero-k" id="heroK"></span>
+        <span class="hero-t" id="heroT"></span>
+        <span class="hero-d" id="heroD"></span>
+        <span class="hero-m" id="heroM"></span>
+        <span class="hero-go" aria-hidden="true">›</span>
+      </button>
+      <div class="orline"><span id="orTxt"></span></div>
+      <p class="sech" id="wishH"></p>
       <div class="wishes" id="wishes"></div>
       <button class="linkbtn" id="bGuide"></button>
       <p class="foot" id="homeFoot"></p>
@@ -427,6 +608,26 @@ html,body{overscroll-behavior:none}
       <button class="act" data-act="qian" id="bQian" disabled><span class="a-n">求籤</span><span class="a-d">六十甲子</span></button>
       <button class="act" data-act="photo" id="bPhoto"><span class="a-n">拍照</span><span class="a-d">合影留念</span></button>
     </nav>
+  </section>
+
+
+  <section id="journey" class="screen" hidden>
+    <div class="jy-in gut">
+      <div class="jy-top">
+        <button class="icbtn" id="jyBack" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2 id="jyTitle"></h2>
+      </div>
+      <div class="jy-pips" id="jyPips"></div>
+      <div class="jnav" id="jyNav"></div>
+      <p class="jy-lead" id="jyLead"></p>
+      <div id="jyBody"></div>
+      <div id="jyFb"></div>
+      <p class="jy-note" id="jyNote"></p>
+    </div>
+    <div class="jy-foot">
+      <button class="jb" id="jyPrev"></button>
+      <button class="jb primary" id="jyNext"></button>
+    </div>
   </section>
 
   <section id="page" hidden><div class="page-in gut">
@@ -1763,6 +1964,7 @@ function paint(){
  document.documentElement.lang = LANG==="en" ? "en" : "zh-Hant";
  $("#tagline").textContent = U("tagline");
  $("#bGuide").textContent  = U("guideBtn");
+ try{jySync();}catch(e_jy){}
  $("#homeFoot").innerHTML  = U("foot");
  $("#langBtn").textContent = LANG==="en" ? "中文" : "EN";
  $("#sndBtn").textContent = SND.on ? "♪" : "✕";
@@ -1900,6 +2102,440 @@ $("#sndBtn").addEventListener("click",function(){
  chip(SND.on?U("sndOn"):U("sndOff"));
 });
 
+
+/* ================= 廟宇參訪流程 ================= */
+var JYI={
+ shirt:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M14 8l-7 4 3 5 3-1.5V33h14V15.5l3 1.5 3-5-7-4-3 3h-6z"/></svg>',
+ longs:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M14 8L6 12v14l4 1V33h20V27l4-1V12l-8-4-3 3h-6z"/></svg>',
+ blouse:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M14 8l-7 4 3 5 3-1.5V33h14V15.5l3 1.5 3-5-7-4"/><path d="M14 8l6 6 6-6"/><path d="M20 16v15"/></svg>',
+ tank:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M15 8c0 3 2 5 5 5s5-2 5-5l5 3v22H10V11z"/></svg>',
+ biki:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M8 14c4 0 6 2 6 5s-2 4-4 4-4-2-4-4.5z"/><path d="M32 14c-4 0-6 2-6 5s2 4 4 4 4-2 4-4.5z"/><path d="M14 17h12"/></svg>',
+ pants:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6h16l-1 28h-6l-1-16-1 16h-6z"/></svg>',
+ skirt:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M13 6h14l6 26H7z"/><path d="M13 6h14"/></svg>',
+ knee:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6h16l-1 18h-6l-1-9-1 9h-6z"/></svg>',
+ short:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6h16l-1 11h-6l-1-5-1 5h-6z"/></svg>',
+ swim:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M11 8h18l-2 10h-6l-1-4-1 4h-6z"/><path d="M11 8c2-1 16-1 18 0"/></svg>',
+ sneak:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M6 26v-9h7l5 4 10 2c3 .5 6 1.5 6 3.5V28H6z"/><path d="M13 17l2 3M17 19l2 2"/></svg>',
+ closed:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M7 27v-8c0-2 2-3 5-3h4l6 5 9 2c2 .5 3 1.5 3 3v4H7z"/></svg>',
+ slip:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M8 28c0-6 1-11 4-11h16c3 0 4 5 4 11z"/><path d="M14 17c2 3 10 3 12 0"/></svg>',
+ jacket:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M14 8l-8 4v16h5v5h18v-5h5V12l-8-4-6 5z"/><path d="M20 13v20"/></svg>',
+ cookie:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6"><circle cx="20" cy="20" r="12"/><circle cx="16" cy="16" r="1.6" fill="#d8ab55"/><circle cx="24" cy="18" r="1.6" fill="#d8ab55"/><circle cx="19" cy="25" r="1.6" fill="#d8ab55"/></svg>',
+ candy:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="20" cy="20" rx="8" ry="6"/><path d="M12 20l-6-4v8zM28 20l6-4v8z"/></svg>',
+ mochi:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6"><ellipse cx="20" cy="22" rx="11" ry="8"/><path d="M14 18c2-3 10-3 12 0"/></svg>',
+ cake:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M9 30V20h22v10z"/><path d="M9 20c0-3 4-4 11-4s11 1 11 4"/><path d="M20 16v-5"/></svg>',
+ pastry:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><rect x="9" y="13" width="22" height="15" rx="3"/><path d="M14 13v15M26 13v15"/></svg>',
+ bread:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M8 26V18c0-3 3-5 6-5h12c3 0 6 2 6 5v8z"/><path d="M8 26h24"/><path d="M15 13v13M21 13v13"/></svg>'
+};
+function facadeSVG(sel){
+ function bay(x,w,id,glow){
+  var on = sel===id;
+  var dx=x, dw=w, y=138, h=120, mid=dx+dw/2;
+  var g='';
+  g+='<rect x="'+(dx-7)+'" y="'+(y-7)+'" width="'+(dw+14)+'" height="'+(h+7)+'" rx="3" fill="#1a0f0b" stroke="'+(on?"#f6dfa8":"#6b4a28")+'" stroke-width="'+(on?3:2)+'"/>';
+  if(glow) g+='<rect x="'+(dx+2)+'" y="'+(y+2)+'" width="'+(dw-4)+'" height="'+(h-2)+'" fill="url(#warm)"/>';
+  g+='<rect x="'+dx+'" y="'+y+'" width="'+(dw/2-2)+'" height="'+h+'" fill="'+(on?"#b8252f":"#8d1a22")+'" stroke="#5e2018" stroke-width="1.5"/>';
+  g+='<rect x="'+(mid+2)+'" y="'+y+'" width="'+(dw/2-2)+'" height="'+h+'" fill="'+(on?"#b8252f":"#8d1a22")+'" stroke="#5e2018" stroke-width="1.5"/>';
+  for(var r=0;r<3;r++)for(var c=0;c<2;c++){
+   g+='<circle cx="'+(dx+dw*0.25+c*dw*0.5)+'" cy="'+(y+26+r*34)+'" r="3" fill="'+(on?"#f6dfa8":"#c79a4e")+'"/>';}
+  g+='<rect x="'+(mid-2.5)+'" y="'+(y+52)+'" width="5" height="16" rx="2" fill="'+(on?"#f6dfa8":"#c79a4e")+'"/>';
+  g+='<rect x="'+(dx-9)+'" y="'+(y+h)+'" width="'+(dw+18)+'" height="9" rx="2" fill="#3a2418" stroke="#8a6a3a" stroke-width="1.5"/>';
+  return '<g class="bay'+(on?" on":"")+'" data-jd="'+id+'">'+g+
+   '<rect x="'+(dx-12)+'" y="'+(y-12)+'" width="'+(dw+24)+'" height="'+(h+34)+'" fill="transparent"/></g>';
+ }
+ return '<svg viewBox="0 0 720 300" role="img" aria-label="'+
+  esc(T("廟宇正面：左虎門、中門、右龍門","Temple facade: tiger door left, middle door centre, dragon door right"))+'">'+
+ '<defs>'+
+  '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1009"/><stop offset="1" stop-color="#2b150e"/></linearGradient>'+
+  '<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dfa8" stop-opacity=".30"/><stop offset="1" stop-color="#d8ab55" stop-opacity="0"/></linearGradient>'+
+  '<pattern id="tile" width="26" height="14" patternUnits="userSpaceOnUse"><path d="M0 3 Q13 15 26 3" fill="none" stroke="#5e2018" stroke-width="2"/></pattern>'+
+ '</defs>'+
+ '<rect width="720" height="300" fill="url(#sky)"/>'+
+ /* 燕尾脊屋頂 */
+ '<path d="M24 104 Q70 118 112 72 L128 46 Q360 28 592 46 L608 72 Q650 118 696 104 L676 130 H44 Z" fill="#8d1a22" stroke="#5e2018" stroke-width="2" stroke-linejoin="round"/>'+
+ '<path d="M24 104 Q70 118 112 72 L128 46 Q360 28 592 46 L608 72 Q650 118 696 104 L676 130 H44 Z" fill="url(#tile)" opacity=".55"/>'+
+ '<path d="M128 46 Q360 28 592 46" fill="none" stroke="#d8ab55" stroke-width="4" stroke-linecap="round"/>'+
+ '<path d="M24 104 Q70 118 112 72" fill="none" stroke="#d8ab55" stroke-width="2.5"/>'+
+ '<path d="M696 104 Q650 118 608 72" fill="none" stroke="#d8ab55" stroke-width="2.5"/>'+
+ '<path d="M44 130 H676" stroke="#d8ab55" stroke-width="2"/>'+
+ /* 牆身 */
+ '<rect x="64" y="130" width="592" height="130" fill="#241a15" stroke="#6b4a28" stroke-width="2"/>'+
+ /* 柱 */
+ '<rect x="64" y="130" width="14" height="130" fill="#3a2418" stroke="#8a6a3a" stroke-width="1.5"/>'+
+ '<rect x="642" y="130" width="14" height="130" fill="#3a2418" stroke="#8a6a3a" stroke-width="1.5"/>'+
+ '<rect x="258" y="130" width="12" height="130" fill="#3a2418" stroke="#8a6a3a" stroke-width="1.5"/>'+
+ '<rect x="450" y="130" width="12" height="130" fill="#3a2418" stroke="#8a6a3a" stroke-width="1.5"/>'+
+ /* 燈籠 */
+ /* 三個門 */
+ bay(96,120,"tiger",false)+
+ bay(300,120,"mid",true)+
+ bay(504,120,"dragon",false)+
+ '<g><line x1="240" y1="132" x2="240" y2="150" stroke="#8a6a3a" stroke-width="1.5"/>'+
+  '<ellipse cx="240" cy="162" rx="12" ry="15" fill="#c8102e"/>'+
+  '<ellipse cx="240" cy="162" rx="12" ry="15" fill="none" stroke="#f6dfa8" stroke-width="1.2"/>'+
+  '<line x1="240" y1="177" x2="240" y2="184" stroke="#f6dfa8" stroke-width="1.5"/></g>'+
+ '<g><line x1="480" y1="132" x2="480" y2="150" stroke="#8a6a3a" stroke-width="1.5"/>'+
+  '<ellipse cx="480" cy="162" rx="12" ry="15" fill="#c8102e"/>'+
+  '<ellipse cx="480" cy="162" rx="12" ry="15" fill="none" stroke="#f6dfa8" stroke-width="1.2"/>'+
+  '<line x1="480" y1="177" x2="480" y2="184" stroke="#f6dfa8" stroke-width="1.5"/></g>'+
+
+ /* 台基 */
+ '<rect x="40" y="260" width="640" height="14" rx="2" fill="#3a2418" stroke="#8a6a3a" stroke-width="1.5"/>'+
+ '<rect x="24" y="274" width="672" height="10" rx="2" fill="#2a1a12" stroke="#6b4a28" stroke-width="1.5"/>'+
+ '</svg>';
+}
+function sillSVG(step){
+ var ok = step==="over";
+ return '<svg viewBox="0 0 220 110" fill="none" stroke="#d8ab55" stroke-width="2" stroke-linejoin="round">'+
+  '<path d="M0 86h220" stroke="#3d2c22"/>'+
+  '<rect x="78" y="62" width="64" height="24" rx="3" fill="#2a1a12" stroke="#8a6a3a"/>'+
+  '<text x="110" y="79" font-size="11" fill="#8a6a3a" stroke="none" text-anchor="middle">門檻</text>'+
+  (ok
+   ? '<path d="M46 86c10-30 30-46 54-46" stroke="#4e8578" stroke-dasharray="5 4"/>'+
+     '<path d="M100 40c22 0 40 18 50 46" stroke="#4e8578" stroke-dasharray="5 4"/>'+
+     '<path d="M150 86l-5-6M150 86l-7 1" stroke="#4e8578"/>'+
+     '<circle cx="100" cy="36" r="5" fill="#4e8578" stroke="none"/>'
+   : '<path d="M46 86h40" stroke="#c8102e" stroke-dasharray="5 4"/>'+
+     '<path d="M86 86l24-14 24 14" stroke="#c8102e" stroke-dasharray="5 4"/>'+
+     '<path d="M134 86h40" stroke="#c8102e" stroke-dasharray="5 4"/>'+
+     '<circle cx="110" cy="58" r="5" fill="#c8102e" stroke="none"/>'+
+     '<path d="M103 51l14 14M117 51l-14 14" stroke="#c8102e" stroke-width="2.2"/>')+
+  '</svg>';
+}
+
+var JY={i:0,max:0,tab:"w",step:0,wEnd:false,dress:{top:null,bot:null,shoe:null,jacket:false},offer:[],door:null,sill:null,route:[]};
+
+var DRESS={
+ top:[["shirt","短袖 T 恤","T-shirt",0],["longs","長袖上衣","Long-sleeved Top",0],
+      ["blouse","襯衫","Shirt",0],["tank","無袖背心","Tank Top",1],["biki","比基尼上衣","Bikini Top",2]],
+ bot:[["pants","長褲","Long Pants",0],["skirt","長裙","Long Skirt",0],
+      ["knee","及膝短褲","Knee-length Shorts",0],["short","很短的短褲","Short Shorts",2],["swim","泳褲","Swim Shorts",2]],
+ shoe:[["sneak","布鞋","Sneakers",0],["closed","包鞋","Closed Shoes",0],["slip","拖鞋","Slippers",1]]
+};
+var SNACKS=[["cookie","餅乾","Cookies"],["candy","糖果","Candy"],["mochi","麻糬","Mochi"],
+            ["cake","小蛋糕","Small Cakes"],["pastry","糕餅","Pastries"],["bread","麵包","Bread"]];
+var ROUTE=[["天公爐","Sky Censer","廟埕中央，先向天公行禮","In the courtyard — greet the Jade Emperor first"],
+           ["正殿主神","Main Deity","主祀神明，說明姓名住處與來意","State your name, where you live, and why you came"],
+           ["龍邊","Dragon Side","面向主神時的右手邊","On your right as you face the main deity"],
+           ["虎邊","Tiger Side","面向主神時的左手邊","On your left as you face the main deity"],
+           ["後殿","Rear Hall","最後到後殿","The rear hall last"]];
+
+
+var WSTEP={
+ w:[["先看廟方說明","Check the temple's guide",
+     "到服務處看看需要幾炷香、在哪裡上香。有些廟不使用香，也有些廟改用電子香或只合掌。",
+     "Ask at the desk how many incense sticks to use and where. Some temples don't use incense at all."],
+    ["點香、甩熄","Light it, wave it out",
+     "在蠟燭或香火處點燃，然後<b>上下輕甩</b>或用手搧熄火苗，保持香頭朝上。<b>不可以用嘴吹</b>。",
+     "Light it at the candle, then <b>shake it gently</b> or fan it with your hand. Keep the tip up. <b>Never blow it out.</b>"],
+    ["合掌行禮","Bow with the incense",
+     "雙手持香於胸前，香頭朝上，向神明<b>三鞠躬</b>。持香時手不要高過頭。",
+     "Hold the incense at chest height, tip upward, and <b>bow three times</b>. Keep your hands below head height."],
+    ["報上名來","Introduce yourself",
+     "說自己的<b>姓名、住處</b>和今天來的事。神明不知道你是誰，要先自我介紹。",
+     "Say your <b>name, where you live</b> and why you came. Introduce yourself first — the deity doesn't know you."],
+    ["插香","Place the incense",
+     "依廟方指示把香插進香爐，習慣<b>用左手</b>插。插歪了<b>不要拔起來重插</b>，那樣不禮貌。",
+     "Place it in the censer as the temple directs, traditionally with your <b>left hand</b>. If it goes in crooked, <b>leave it</b> — pulling it out to redo is impolite."],
+    ["收供品、道別","Collect and take your leave",
+     "等香燒過一段時間，依廟方指示收回供品、處理金紙，再向神明道謝離開。",
+     "After the incense has burned a while, collect your offerings as directed, handle the joss paper, thank the deity and go."]],
+ f:[["想好一個問題","Settle on one question",
+     "一次只問<b>一件事</b>，而且要具體。問題太籠統，籤詩也會看不出所以然。",
+     "Ask about <b>one thing</b> at a time, and be specific. A vague question gets a vague answer."],
+    ["先參拜再問","Worship first, then ask",
+     "先完成參拜，說明姓名、住處，再說出想請示的事。",
+     "Complete the worship first — name, address — then state what you want to ask."],
+    ["擲筊請示","Cast the moon blocks",
+     "擲出<b>聖筊</b>（一正一反）表示允許。部分廟要求<b>連續三個聖筊</b>才能抽籤，規則依現場為準。",
+     "A <b>sheng jiao</b> (one up, one down) means yes. Some temples ask for <b>three in a row</b> before you may draw."],
+    ["抽籤、對籤號","Draw and check the number",
+     "抽出籤枝看籤號，再<b>擲筊確認</b>這支是不是給你的。確認後到籤櫃取對應的籤詩。",
+     "Draw a stick, read its number, then <b>cast again to confirm</b> it is the right one. Then take the matching slip."],
+    ["放回籤枝、解籤","Return the stick, read it",
+     "籤枝要<b>放回籤筒</b>。看不懂籤詩可以請廟方解籤，很多廟有志工或解籤處。",
+     "<b>Put the stick back</b>. If the poem is unclear, ask — many temples have volunteers who explain."]]
+};
+
+var JYS=[
+{teach:[["廟宇是公共的信仰場所，穿著以<b>乾淨、整齊、不過於暴露</b>為原則。",
+   "A temple is a shared place of worship. The rule of thumb is <b>clean, tidy, not too revealing</b>."],
+  ["各廟規定不同，有些廟門口會貼公告。不確定就先看一眼，或問服務台。",
+   "Rules differ by temple; some post a notice at the gate. If unsure, look, or ask at the desk."],
+  ["帶一件<b>外套</b>最保險，穿得清涼時披上就能進去。",
+   "Bringing a <b>jacket</b> is the safest move — throw it on if you are dressed for the beach."]],k:"dress",t:["一　衣著","1　What to Wear"],
+ lead:["進廟之前，先看看自己今天穿什麼。",
+       "Before you go in, look at what you are wearing."]},
+{teach:[["供品<b>不一定</b>要鮮花、茶或酒。帶自己喜歡吃的零食就可以。",
+   "Offerings do <b>not</b> have to be flowers, tea or wine. Snacks you like are fine."],
+  ["份數取<b>單數</b>——一、三、五份都行。",
+   "Bring an <b>odd number</b> of portions — one, three or five."],
+  ["拜完要自己<b>收回來吃完</b>，不要留在供桌上浪費。",
+   "Afterwards you <b>take it back and finish it</b>. Don't leave it to go to waste."]],k:"offer",t:["二　供品","2　Offerings"],
+ lead:["要帶什麼去拜？",
+       "What should you bring?"]},
+{teach:[["面向廟門時，<b>右手邊是龍門，左手邊是虎門</b>。",
+   "Facing the temple, the <b>dragon door is on your right, the tiger door on your left</b>."],
+  ["習慣上<b>從龍門進、虎門出</b>，取「入龍喉、出虎口」的意思。",
+   "The custom is to <b>enter by the dragon and leave by the tiger</b> — “in at the dragon’s throat, out at the tiger’s mouth.”"],
+  ["<b>中門</b>多半保留給神明或祭典使用，平常香客不走。",
+   "The <b>middle door</b> is usually reserved for deities or ceremonies, not everyday visitors."],
+  ["門檻要<b>跨過去</b>，腳不要踩在上面。門檻高的廟宇要注意腳下。",
+   "<b>Step over</b> the threshold, never on it. Watch your footing where it is high."]],k:"enter",t:["三　入廟","3　Going In"],
+ lead:["廟門有三道，該走哪一道？",
+       "There are three doorways. Which one do you use?"]},
+{teach:[["拜拜有先後順序：先敬<b>天公</b>，再拜正殿<b>主神</b>，然後兩側配祀，最後後殿。",
+   "Worship follows an order: the <b>Jade Emperor</b> first, then the <b>main deity</b>, then the side halls, then the rear hall."],
+  ["站在正殿面向主神時，<b>右手邊是龍邊，左手邊是虎邊</b>。",
+   "Facing the main deity, the <b>dragon side is on your right, the tiger side on your left</b>."],
+  ["每間廟格局不同，實際路線以<b>現場指示</b>為準。",
+   "Temples are laid out differently. Follow the <b>signs on site</b>."]],k:"route",t:["四　動線","4　The Route"],
+ lead:["拜拜有先後順序。",
+       "Worship follows an order."]},
+{teach:[["廟裡的動作有固定順序。先看一遍，再進去實際操作。",
+   "The actions follow a set order. Read through once, then try it for real."],
+  ["<b>拜拜</b>和<b>求籤</b>是兩件事，求籤之前要先完成參拜。",
+   "<b>Worship</b> and <b>drawing a fortune</b> are two things. Finish the worship before you ask for a fortune."]],
+ k:"steps",t:["五　參拜步驟","5　How to Worship"],
+ lead:["拜拜和求籤各有步驟。","Worship and fortunes each have their own steps."]},
+{teach:[["合掌或持香，先說自己的<b>姓名、住處</b>和今天來的目的。",
+   "Hands together or holding incense, state your <b>name, where you live</b> and why you came."],
+  ["接下來是點香、甩熄、插香，然後擲筊、求籤。",
+   "Next: light the incense, wave it out, place it, then cast the blocks and draw a fortune."]],k:"pray",t:["六　開始體驗","6　Begin"],
+ lead:["準備好了。想求什麼？",
+       "You're ready. What do you want to ask for?"]}
+];
+
+function jyEl(id){return document.getElementById(id);}
+function jyCard(on,ico,zh,en,ds){
+ return '<button class="jcard'+(on?" on":"")+'"'+(ds||"")+'>'+JYI[ico]+
+  '<span class="cn">'+esc(T(zh,en))+'</span>'+(LANG==="en"?"":'<span class="ce">'+esc(en)+'</span>')+'</button>';
+}
+function jyFb(kind,zh,en){
+ return '<div class="jfb '+kind+'"><span class="fi">'+(kind==="ok"?"✓":"!")+'</span><span>'+T(zh,en)+'</span></div>';
+}
+
+function jyRender(){
+ var s=JYS[JY.i], b=jyEl("jyBody"), fb=jyEl("jyFb"), h="", f="";
+ jyEl("jyTitle").textContent=T(s.t[0],s.t[1]);
+ jyEl("jyLead").innerHTML=T(s.lead[0],s.lead[1]);
+ var pp=""; for(var p=0;p<JYS.length;p++) pp+='<i class="'+(p<JY.i?"done":p===JY.i?"on":"")+'"></i>';
+ jyEl("jyPips").innerHTML=pp;
+ if(JY.i>JY.max) JY.max=JY.i;
+ var nv="";
+ for(var q=0;q<JYS.length;q++){
+  var lab=T(JYS[q].t[0],JYS[q].t[1]).replace(/^[一二三四五六]\s*/,"").replace(/^\d\s*/,"");
+  nv+='<button data-jgo="'+q+'" class="'+(q===JY.i?"cur":(q<=JY.max?"done":""))+'"'+(q<=JY.max?"":" disabled")+'>'+
+      '<span class="k">'+(q+1)+'</span><span class="l">'+esc(lab)+'</span></button>';
+ }
+ jyEl("jyNav").innerHTML=nv;
+ jyEl("jyNote").innerHTML="";
+ if(s.teach){ h+='<div class="jteach">';
+  for(var tz=0;tz<s.teach.length;tz++) h+='<p>'+T(s.teach[tz][0],s.teach[tz][1])+'</p>';
+  h+='</div>'; }
+ var tryLab = s.k==="pray" ? ["選一位神明","Choose a deity"]
+   : s.k==="steps" ? ["跟著看一遍","Step through it"] : ["試一試","Try it"];
+ h+='<div class="jtry">'+T(tryLab[0],tryLab[1])+'</div>';
+
+ if(s.k==="dress"){
+  var grp=[["top",["上衣","Top"]],["bot",["下身","Bottom"]],["shoe",["鞋子","Shoes"]]];
+  for(var g=0;g<grp.length;g++){
+   var key=grp[g][0], list=DRESS[key];
+   h+='<div class="jgroup"><div class="jglab">'+T(grp[g][1][0],grp[g][1][1])+'</div><div class="jrow">';
+   for(var i=0;i<list.length;i++)
+    h+=jyCard(JY.dress[key]===i,list[i][0],list[i][1],list[i][2],' data-jg="'+key+'" data-ji="'+i+'"');
+   h+='</div></div>';
+  }
+  h+='<div class="jgroup"><div class="jglab">'+T("加選","Optional")+'</div><div class="jrow">'+
+     jyCard(JY.dress.jacket,"jacket","外套","Jacket",' data-jj="1"')+'</div></div>';
+  var d=JY.dress;
+  if(d.top!=null&&d.bot!=null&&d.shoe!=null){
+   var ex=DRESS.top[d.top][3]+DRESS.bot[d.bot][3], sl=DRESS.shoe[d.shoe][3];
+   if(d.jacket&&ex>0) ex-=1;
+   if(ex>=2) f=jyFb("warn","這一身在廟裡可能會被請你加件衣服。<b>披上外套</b>或換成長一點的款式就可以了。各廟規定不同，門口通常會有公告。",
+     "Staff may ask you to cover up. <b>Add a jacket</b> or choose something longer. Rules differ by temple; look for a notice at the gate.");
+   else if(ex===1||sl===1) f=jyFb("warn","可以進去，不過<b>整齊一點</b>比較合適。短褲和拖鞋在部分廟宇會被勸阻。",
+     "You can go in, but something <b>tidier</b> is better. Some temples discourage shorts and slippers.");
+   else f=jyFb("ok","這樣很合適。乾淨、整齊、不過於暴露，就是最安全的選擇。",
+     "This works well. Clean, tidy and not too revealing is always a safe choice.");
+  }
+ }
+
+ if(s.k==="offer"){
+  h+='<div class="jrow">';
+  for(var n=0;n<SNACKS.length;n++)
+   h+=jyCard(JY.offer.indexOf(n)>=0,SNACKS[n][0],SNACKS[n][1],SNACKS[n][2],' data-jsnack="'+n+'"');
+  h+='</div>';
+  var c=JY.offer.length, odd=c%2===1;
+  h+='<div class="jcount">'+T("目前","Now")+'<b>'+c+'</b>'+T("份","portions")+
+     (c?'<span class="'+(odd?"odd":"even")+'">'+(odd?T("單數 ✓","odd ✓"):T("雙數 ✗","even ✗"))+'</span>':'')+'</div>';
+  if(c===0) f="";
+  else if(!odd) f=jyFb("warn","拜拜的份數習慣取<b>單數</b>。再加一份或拿掉一份，湊成一、三或五份。",
+    "Offerings are counted in <b>odd numbers</b>. Add or remove one to make it one, three or five.");
+  else if(c>5) f=jyFb("warn","單數沒錯，但<b>太多了</b>。拜完要自己吃完，帶一到五份就夠。",
+    "Odd is right, but that's <b>a lot</b>. You take it home and eat it afterwards — one to five is plenty.");
+  else f=jyFb("ok","份數剛好。記得拜完要<b>收回來吃完</b>，不要留在供桌上浪費。",
+    "Good amount. Remember to <b>take it back and finish it</b> — don't leave it to go to waste.");
+  jyEl("jyNote").innerHTML=T("金紙與鮮花、茶酒要不要帶、怎麼擺，依各廟規定，入口處通常有說明或可詢問服務台。",
+    "Whether to bring joss paper, flowers, tea or wine — and where to put them — depends on the temple. Ask at the desk.");
+ }
+
+ if(s.k==="enter"){
+  h+='<p class="facing">'+T("↓　你站在廟外，面向廟門　↓","↓　You are outside, facing the temple　↓")+'</p>'+
+     '<div class="facade">'+facadeSVG(JY.door)+'</div>'+
+     '<div class="baylab">'+
+       '<span'+(JY.door==="tiger"?' class="on"':'')+'>'+T("虎門 · 出","Tiger · exit")+'</span>'+
+       '<span'+(JY.door==="mid"?' class="on"':'')+'>'+T("中門","Middle")+'</span>'+
+       '<span'+(JY.door==="dragon"?' class="on"':'')+'>'+T("龍門 · 進","Dragon · enter")+'</span>'+
+     '</div>'+
+     '<p class="jhelp">'+T("點廟門上的門洞選擇。","Tap a doorway on the temple above.")+'</p>';
+  if(JY.door==="dragon") f=jyFb("ok","對了。面向廟門時<b>龍門在右手邊</b>，從龍門進、虎門出。",
+    "Correct. Facing the temple, the <b>dragon door is on your right</b>. Enter by the dragon, leave by the tiger.");
+  else if(JY.door==="tiger") f=jyFb("warn","虎門是<b>出來</b>用的。進去請走右手邊的龍門。",
+    "The tiger door is for <b>leaving</b>. Go in by the dragon door on your right.");
+  else if(JY.door==="mid") f=jyFb("warn","中門平常<b>不開放香客走</b>。請改走右手邊的龍門。",
+    "The middle door is <b>not for everyday visitors</b>. Use the dragon door on your right.");
+  if(JY.door){
+   h+='<div class="jgroup" style="margin-top:16px"><div class="jglab">'+T("接著跨門檻","Now the threshold")+'</div>'+
+      '<div class="sill">'+sillSVG(JY.sill==="over"?"over":"on")+'</div>'+
+      '<div class="sillbtns">'+
+      '<button class="jcard'+(JY.sill==="over"?" on":"")+'" data-jsill="over" style="flex-direction:row;gap:8px;justify-content:center"><span class="cn">'+T("跨過去","Step over")+'</span></button>'+
+      '<button class="jcard'+(JY.sill==="on"?" on":"")+'" data-jsill="on" style="flex-direction:row;gap:8px;justify-content:center"><span class="cn">'+T("踩上去","Step on it")+'</span></button>'+
+      '</div></div>';
+   if(JY.sill==="over") f+=jyFb("ok","門檻要<b>跨過去</b>。門檻高的廟宇要注意腳下，長裙也要留意。",
+     "<b>Step over</b> it. Watch your footing where it is high, and mind long skirts.");
+   else if(JY.sill==="on") f+=jyFb("warn","門檻<b>不能踩</b>。傳統上門檻有守護的意思，踩上去是失禮的。",
+     "Don't <b>step on</b> it. The threshold is traditionally seen as protective; standing on it is impolite.");
+  }
+  jyEl("jyNote").innerHTML=T("每間廟的格局與規定不同，門口通常有公告，也可以問服務台。",
+    "Layouts and rules vary. There is usually a notice at the gate, and you can ask at the desk.");
+ }
+ if(s.k==="route"){
+  h+='<div class="jroute">';
+  for(var r=0;r<ROUTE.length;r++){
+   var pos=JY.route.indexOf(r), picked=pos>=0, bad=picked&&pos!==r;
+   h+='<button class="jstop'+(picked?(bad?" bad":" on"):"")+'" data-jr="'+r+'">'+
+      '<span class="num">'+(picked?(pos+1):"·")+'</span><span><span class="sn">'+esc(T(ROUTE[r][0],ROUTE[r][1]))+'</span><br>'+
+      '<span class="se">'+esc(T(ROUTE[r][2],ROUTE[r][3]))+'</span></span></button>';
+  }
+  h+='</div>';
+  if(JY.route.length===ROUTE.length){
+   var right=true; for(var q=0;q<ROUTE.length;q++) if(JY.route[q]!==q) right=false;
+   if(right) f=jyFb("ok","順序對了：<b>天公爐 → 正殿 → 龍邊 → 虎邊 → 後殿</b>。先敬天公，再拜主神，最後配祀。實際路線仍以各廟指示為準。",
+     "Right: <b>sky censer → main hall → dragon side → tiger side → rear hall</b>. Heaven first, then the main deity, then the side halls. Follow each temple's own signs.");
+   else f=jyFb("warn","順序還不對。常見的走法是<b>先拜天公爐</b>，再進正殿拜主神，然後龍邊、虎邊，最後後殿。再點一次重排。",
+     "Not quite. The usual order is the <b>sky censer first</b>, then the main deity, then the dragon side, the tiger side, and the rear hall. Tap again to redo.");
+  } else if(JY.route.length) f=jyFb("warn",T("已選 ","Chosen ")+JY.route.length+T(" 站，繼續點選。"," of 5 — keep going."),
+     "Chosen "+JY.route.length+" of 5 — keep going.");
+ }
+
+ if(s.k==="steps"){
+  var tabs=[["w","拜拜","Worship"],["f","求籤","Fortune Sticks"]];
+  h+='<div class="jtabs">';
+  for(var tb=0;tb<tabs.length;tb++)
+   h+='<button data-jtab="'+tabs[tb][0]+'" class="'+(JY.tab===tabs[tb][0]?"on":"")+'">'+
+      esc(T(tabs[tb][1],tabs[tb][2]))+(LANG==="en"?'':'<span class="te">'+esc(tabs[tb][2])+'</span>')+'</button>';
+  h+='</div>';
+  var list=WSTEP[JY.tab], st=list[JY.step];
+  var sp=""; for(var pz=0;pz<list.length;pz++) sp+='<i class="'+(pz<=JY.step?"on":"")+'"></i>';
+  h+='<div class="sprog">'+sp+'</div>';
+  h+='<div class="scard"><div class="sno">'+T("步驟","STEP")+' '+(JY.step+1)+' / '+list.length+'</div>'+
+     '<h4>'+esc(T(st[0],st[1]))+'</h4>'+(LANG==="en"?'':'<div class="sh-e">'+esc(st[1])+'</div>')+
+     '<p>'+T(st[2],st[3])+'</p>'+(LANG==="en"?'':'<p class="en">'+st[3]+'</p>')+'</div>';
+  h+='<div class="sbtns">'+
+     '<button data-jstep="-1"'+(JY.step===0?" disabled":"")+'>'+T("上一步","Previous")+'</button>'+
+     '<button data-jstep="1"'+(JY.step===list.length-1?" disabled":"")+'>'+T("下一步","Next")+'</button></div>';
+  if(JY.tab==="w"&&JY.step===list.length-1) JY.wEnd=true;
+  if(JY.wEnd&&JY.tab==="w"&&JY.step===list.length-1)
+   f=jyFb("ok","拜拜的流程看完了。可以切到<b>求籤</b>看看，或直接進下一關實際操作。",
+     "That's the worship sequence. Switch to <b>Fortune Sticks</b>, or go on and try it for real.");
+  jyEl("jyNote").innerHTML=T("各廟的參拜與求籤做法可能不同，看不懂時可以詢問服務處。",
+    "Worship and fortune-stick customs vary between temples. Ask at the information desk if you are unsure.");
+ }
+ if(s.k==="pray"){
+  h+='<div class="wishes" id="jyWishes">';
+  for(var w=0;w<DEITIES.length;w++){var dd=DEITIES[w];
+   h+='<button class="wish" data-jgod="'+w+'"><span class="w-ico">'+iconSVG(dd.icon)+'</span>'+
+      '<span class="w-n">'+esc(gwish(dd))+'</span><span class="w-d">'+esc(gname(dd))+'</span></button>';}
+  h+='</div>';
+  jyEl("jyNote").innerHTML=T("接下來是點香、甩熄、插香，然後擲筊求籤。","Next: light the incense, wave it out, place it, then cast the blocks and draw a fortune.");
+ }
+
+ b.innerHTML=h; fb.innerHTML=f;
+ if(f && jyRender._last!==f){ jyRender._last=f;
+  setTimeout(function(){ var r=fb.getBoundingClientRect();
+   if(r.bottom>innerHeight-70) fb.scrollIntoView({block:"end",behavior:"smooth"}); },40); }
+ if(!f) jyRender._last=null;
+ jyEl("jyPrev").textContent=T("上一步","Back");
+ jyEl("jyPrev").disabled = JY.i===0;
+ var last=JY.i===JYS.length-1;
+ jyEl("jyNext").textContent = last?T("選好了","Choose one"):T("下一步","Next");
+ jyEl("jyNext").disabled = last || !jyReady();
+ jyBind();
+}
+
+function jyReady(){
+ var k=JYS[JY.i].k, d=JY.dress;
+ if(k==="dress") return d.top!=null&&d.bot!=null&&d.shoe!=null;
+ if(k==="offer") return JY.offer.length>0 && JY.offer.length%2===1 && JY.offer.length<=5;
+ if(k==="steps") return JY.wEnd;
+ if(k==="enter") return JY.door==="dragon" && JY.sill==="over";
+ if(k==="route"){ if(JY.route.length!==ROUTE.length) return false;
+   for(var q=0;q<ROUTE.length;q++) if(JY.route[q]!==q) return false; return true; }
+ return false;
+}
+function jyBind(){
+ var b=jyEl("jyBody");
+ b.onclick=function(e){
+  var t=e.target.closest("button,[data-jd]"); if(!t) return;
+  if(t.dataset.jg!=null){ JY.dress[t.dataset.jg]=+t.dataset.ji; sfx("tick"); }
+  else if(t.dataset.jj){ JY.dress.jacket=!JY.dress.jacket; sfx("tick"); }
+  else if(t.dataset.jsnack!=null){ var n=+t.dataset.jsnack, p=JY.offer.indexOf(n);
+    if(p>=0) JY.offer.splice(p,1); else JY.offer.push(n); sfx("tick"); }
+  else if(t.dataset.jd){ JY.door=t.dataset.jd; JY.sill=null; sfx("tick"); }
+  else if(t.dataset.jsill){ JY.sill=t.dataset.jsill; sfx("tick"); }
+  else if(t.dataset.jr!=null){ var r=+t.dataset.jr;
+    if(JY.route.indexOf(r)>=0) JY.route=[]; else JY.route.push(r); sfx("tick"); }
+  else if(t.dataset.jtab){ JY.tab=t.dataset.jtab; JY.step=0; sfx("tick"); }
+  else if(t.dataset.jstep){ var d2=+t.dataset.jstep, L2=WSTEP[JY.tab].length;
+    JY.step=Math.max(0,Math.min(L2-1,JY.step+d2)); sfx("tick"); }
+  else if(t.dataset.jgod!=null){ var gi=+t.dataset.jgod;
+    jyEl("journey").hidden=true; openAltar(DEITIES[gi]); return; }
+  else return;
+  jyRender();
+ };
+}
+function jyOpen(){
+ JY.i=0; homeEl.hidden=true; pageEl.hidden=true; jyEl("journey").hidden=false;
+ jyEl("journey").scrollTop=0; jyRender();
+}
+function jyClose(){ jyEl("journey").hidden=true; homeEl.hidden=false; }
+function jySync(){
+ var set=function(id,txt){var e=jyEl(id); if(e) e.textContent=txt;};
+ set("tagline", T("學會在台灣的廟裡拜拜","Learn how to worship at a Taiwanese temple"));
+ set("heroK",   T("第一次來？","FIRST TIME?"));
+ set("heroT",   T("完整參訪流程","Full Temple Visit"));
+ set("heroD",   T("衣著 · 供品 · 入廟 · 動線 · 參拜 · 求籤",
+                  "Dress · Offerings · Entering · Route · Worship · Fortune"));
+ set("heroM",   T("六個步驟，一步一步帶你走完一次　約 10 分鐘",
+                  "Six steps, walked through one at a time · about 10 min"));
+ set("orTxt",   T("或者","OR"));
+ set("wishH",   T("已經知道怎麼拜了？直接選一件心事",
+                  "Already know the ritual? Pick what you came to ask for"));
+ var g=jyEl("bGuide"); if(g) g.textContent=T("禮儀速查與生詞表","Etiquette & word list");
+}
+
+jyEl("jyNav").addEventListener("click",function(e){
+ var t=e.target.closest("[data-jgo]"); if(!t) return;
+ var g=+t.dataset.jgo; if(g>JY.max) return;
+ JY.i=g; jyRender(); jyEl("journey").scrollTop=0; sfx("tick");
+});
+jyEl("jyBack").addEventListener("click",function(){ if(JY.i>0){JY.i--;jyRender();} else jyClose(); });
+jyEl("jyPrev").addEventListener("click",function(){ if(JY.i>0){JY.i--;jyRender();jyEl("journey").scrollTop=0;} });
+jyEl("jyNext").addEventListener("click",function(){
+ if(JY.i<JYS.length-1&&jyReady()){ JY.i++; jyRender(); jyEl("journey").scrollTop=0; sfx("tick"); }
+});
+
+jyEl("bJourney").addEventListener("click",jyOpen);
 paint();
 
 })();

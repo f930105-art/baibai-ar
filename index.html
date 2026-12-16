@@ -541,6 +541,88 @@ html,body{overscroll-behavior:none}
 .orline::before,.orline::after{content:"";flex:1;height:1px;background:#3d2c22}
 .orline span{font-size:11px;letter-spacing:.24em;color:#6d645c;text-indent:.24em}
 .sech{width:100%;margin:0;font-size:13px;letter-spacing:.1em;color:var(--smoke-2);text-align:center}
+
+/* ===== 整體提亮 ===== */
+:root{
+  --ink:#1a1411; --ink-2:#261c17; --ink-3:#36271f;
+  --smoke:#f6efe4; --smoke-2:#cabca9;
+  --gold:#e2b864; --gold-hi:#fbe9bc;
+  --jade:#6aa192;
+}
+#journey{background:
+   radial-gradient(120% 60% at 50% -8%, #4a241b 0%, transparent 58%),
+   radial-gradient(90% 55% at 50% 108%, #38201a 0%, transparent 62%), #1a1411}
+#home{background:
+   radial-gradient(120% 70% at 50% -10%, #4a241b 0%, transparent 60%),
+   radial-gradient(90% 60% at 50% 110%, #381d16 0%, transparent 65%), #1a1411}
+.jcard,.jstop,.step,.layer,.card{
+  background:linear-gradient(180deg,rgba(72,53,40,.95),rgba(40,29,23,.95))!important;
+  border-color:#56402f}
+.jcard.on{background:linear-gradient(180deg,rgba(104,76,50,.97),rgba(52,38,27,.97))!important}
+.jteach p{color:#d9cbb8}
+.jnav button{background:rgba(54,39,31,.7);border-color:#56402f}
+.scard{background:linear-gradient(180deg,rgba(72,53,40,.9),rgba(40,29,23,.95));border-color:#56402f}
+.scard p{color:#f0e7da}
+.scard p.en{color:#b5a593}
+.jy-lead{color:#cabca9}
+.jy-note,.jhelp{color:#9c8d7c}
+.jcard .ce,.jstop .se,.jcard .cn{color:inherit}
+.jcard .ce{color:#b5a593}
+.jcard .cn{color:#f6efe4}
+.facade{background:#241812}
+
+/* 中英並列 */
+.bi .z{display:block}
+.bi .e{display:block;margin-top:3px;font-size:.84em;color:#ab9c89;line-height:1.6}
+.jfb .bi .e{color:inherit;opacity:.72}
+.jtry{color:var(--gold)}
+.jstop .se.en{color:#9c8d7c}
+.jcard .ce{display:block}
+
+/* 神明從中門走出來 */
+@keyframes godout{
+  0%{opacity:0;transform:translateY(-34px) scale(.82)}
+  55%{opacity:1}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.facade .godout{animation:godout 1.05s cubic-bezier(.2,.75,.3,1) both;transform-origin:360px 300px}
+.jfb.god{border-color:rgba(226,184,100,.75);background:linear-gradient(180deg,rgba(141,26,34,.3),rgba(226,184,100,.12));color:#fbe9bc}
+.jfb.god .fi{background:var(--verm);color:#fbe9bc;font-family:var(--font-d);font-size:12px}
+
+/* 難字可點 */
+.gw{color:var(--gold-hi);font-weight:500;cursor:pointer;
+  border-bottom:1px dotted var(--gold);padding-bottom:1px}
+.gw:hover,.gw:focus-visible{background:rgba(226,184,100,.18);border-radius:3px}
+.gw::after{content:"\00b7";font-size:.7em;vertical-align:super;color:var(--gold);margin-left:1px}
+
+.gcard{display:flex;flex-direction:column;gap:11px}
+.gw-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gw-z{font-family:var(--font-d);font-size:38px;font-weight:600;color:var(--gold-hi);letter-spacing:.06em}
+.gw-p{font-size:17px;color:var(--jade);letter-spacing:.04em}
+.gw-tw{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+  padding:7px 11px;border:1px solid #56402f;border-radius:8px;background:rgba(54,39,31,.55)}
+.gw-han{font-size:17px;color:var(--smoke)}
+.gw-rom{font-size:14px;color:var(--jade)}
+.gw-lab{font-size:10.5px;letter-spacing:.2em;color:#9c8d7c;text-indent:.2em}
+.gw-d{margin:0;font-size:17px;line-height:1.75;color:var(--smoke)}
+.gw-e{margin:0;font-size:14.5px;line-height:1.7;color:#b5a593}
+.gw-ex{display:flex;flex-direction:column;gap:5px;padding:13px 15px;border-radius:9px;
+  background:rgba(54,39,31,.6);border-left:2px solid var(--gold)}
+.gw-x{margin:0;font-size:17px;line-height:1.7;color:var(--smoke)}
+.gw-xe{margin:0;font-size:14px;line-height:1.65;color:#b5a593}
+
+/* 平面圖 */
+.plan{border:1px solid #56402f;border-radius:11px;overflow:hidden;background:#241812;margin-top:8px}
+.plan svg{display:block;width:100%;height:auto}
+.plan .spot{cursor:pointer}
+.plan .spot circle{transition:fill .18s,stroke .18s}
+.plan .spot:hover circle:first-child{stroke:#fbe9bc}
+.plan .hallgod{cursor:pointer}
+.plan .hallgod:hover circle{stroke:#fff}
+.jroute{margin-top:12px}
+.plan .hallgod{cursor:pointer;opacity:.55;transition:opacity .25s}
+.plan .hallgod.live{opacity:1}
+.plan .hallgod.live:hover circle{stroke:#fff}
 </style>
 
 <div class="shell">
@@ -554,10 +636,8 @@ html,body{overscroll-behavior:none}
       </div>
       <p class="tag" id="tagline"></p>
       <button class="hero" id="bJourney">
-        <span class="hero-k" id="heroK"></span>
-        <span class="hero-t" id="heroT"></span>
-        <span class="hero-d" id="heroD"></span>
-        <span class="hero-m" id="heroM"></span>
+        <span class="hero-k" id="heroK"></span><span class="hero-t" id="heroT"></span>
+        <span class="hero-d" id="heroD"></span><span class="hero-m" id="heroM"></span>
         <span class="hero-go" aria-hidden="true">›</span>
       </button>
       <div class="orline"><span id="orTxt"></span></div>
@@ -2103,6 +2183,176 @@ $("#sndBtn").addEventListener("click",function(){
 });
 
 
+/* ========== 難字詞典：點字看解釋與例句 ========== */
+/* [漢語拼音, 中文解釋, English, 例句中, 例句英] */
+var GLOSS={
+"廟":["miào","拜神明的地方。","a temple","我們去廟裡拜拜。","We are going to the temple to worship."],
+"神明":["shénmíng","廟裡拜的神。","a deity; a god","這間廟的神明是媽祖。","The deity of this temple is Mazu."],
+"拜拜":["bàibài","向神明行禮、說自己想求的事。","to worship at a temple","過年很多人去拜拜。","Many people go to worship at New Year."],
+"供品":["gòngpǐn","拜拜的時候放在桌上的東西，常常是食物。","offerings put on the altar","我帶了三份供品。","I brought three offerings."],
+"供桌":["gòngzhuō","放供品的桌子。","the altar table","把水果放在供桌上。","Put the fruit on the altar table."],
+"單數":["dānshù","一、三、五這種數字。","an odd number","供品要單數。","Offerings should be an odd number."],
+"外套":["wàitào","穿在最外面的衣服。","a jacket; a coat","帶一件外套比較方便。","It is handy to bring a jacket."],
+"香":["xiāng","拜拜時點的細細長長的東西，會有煙。","incense stick","一個人拿三支香。","Each person takes three sticks of incense."],
+"點香":["diǎn xiāng","把香點著。","to light incense","先點香，再開始拜。","Light the incense first, then begin."],
+"香爐":["xiānglú","插香的爐子。","a censer; an incense burner","香要插在香爐裡。","The incense goes into the censer."],
+"門檻":["ménkǎn","門下面突起來的那條木頭。","the raised threshold of a doorway","門檻不可以踩。","Don't step on the threshold."],
+"龍門":["lóngmén","右邊的門，進去的時候走這道。","the dragon door, used to enter","從龍門進去。","Go in through the dragon door."],
+"虎門":["hǔmén","左邊的門，出來的時候走這道。","the tiger door, used to exit","從虎門出來。","Come out through the tiger door."],
+"中門":["zhōngmén","中間的門，神明走的，我們不走。","the middle door, reserved for deities","中門平常不開。","The middle door is usually closed."],
+"天公":["tiāngōng","天上最大的神。","the Jade Emperor","先拜天公。","Worship the Jade Emperor first."],
+"天公爐":["tiāngōnglú","廟埕上拜天公的香爐。","the sky censer for the Jade Emperor","天公爐在廟埕中間。","The sky censer is in the middle of the courtyard."],
+"廟埕":["miàochéng","廟前面的空地。","the temple courtyard","廟埕上有很多人。","There are a lot of people in the courtyard."],
+"正殿":["zhèngdiàn","廟中間最大的那個殿。","the main hall","正殿裡面是主神。","The main deity is in the main hall."],
+"主神":["zhǔshén","這間廟最主要的神明。","the main deity of a temple","這間廟的主神是關公。","The main deity here is Guan Gong."],
+"龍邊":["lóngbiān","面對神明的時候，右手邊。","the dragon side: your right as you face the deity","龍邊有兩位神明。","There are two deities on the dragon side."],
+"虎邊":["hǔbiān","面對神明的時候，左手邊。","the tiger side: your left as you face the deity","虎邊比較安靜。","The tiger side is quieter."],
+"後殿":["hòudiàn","廟最後面的殿。","the rear hall","最後去後殿。","Go to the rear hall last."],
+"擲筊":["zhì jiǎo","丟兩塊木頭，問神明可不可以。","to cast moon blocks to ask a deity","擲筊問神明可不可以。","Cast the blocks to ask whether the deity agrees."],
+"聖筊":["shèng jiǎo","一塊正、一塊反，表示神明說可以。","sheng jiao: one up one down, meaning yes","三個聖筊才可以抽籤。","You need three sheng jiao before drawing."],
+"籤詩":["qiānshī","寫著詩的紙，是神明的回答。","a fortune poem slip","我抽到第十二首籤詩。","I drew fortune number twelve."],
+"鞠躬":["jū gōng","身體向前彎，表示尊敬。","to bow","向神明鞠躬三次。","Bow three times to the deity."],
+"金紙":["jīnzhǐ","燒給神明的紙。","joss paper burned for deities","金紙要問廟方怎麼燒。","Ask the temple staff how to burn joss paper."]
+};
+var GTERMS=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+var GRE=new RegExp("("+GTERMS.join("|")+")");
+
+function jyGloss(root){
+ if(!root) return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,list=[];
+ while((n=w.nextNode())){
+  if(!n.nodeValue||!GRE.test(n.nodeValue)) continue;
+  var pe=n.parentNode;
+  if(!pe||pe.classList&&pe.classList.contains("gw")) continue;
+  if(pe.closest&&pe.closest(".e")) continue;      /* 英文那行不標 */
+  if(pe.namespaceURI==="http://www.w3.org/2000/svg") continue;   /* SVG 裡不能放 <b> */
+  if(pe.closest&&pe.closest("svg")) continue;
+  list.push(n);
+ }
+ for(var i=0;i<list.length;i++){
+  var node=list[i], parts=node.nodeValue.split(new RegExp("("+GTERMS.join("|")+")","g"));
+  if(parts.length<2) continue;
+  var frag=document.createDocumentFragment();
+  for(var j=0;j<parts.length;j++){
+   if(!parts[j]) continue;
+   if(GLOSS[parts[j]]){
+    var b=document.createElement("b");
+    b.className="gw"; b.setAttribute("data-gw",parts[j]);
+    b.setAttribute("role","button"); b.setAttribute("tabindex","0");
+    b.textContent=parts[j];
+    frag.appendChild(b);
+   } else frag.appendChild(document.createTextNode(parts[j]));
+  }
+  if(node.parentNode) node.parentNode.replaceChild(frag,node);
+ }
+}
+
+function showWord(k){
+ var g=GLOSS[k]; if(!g) return;
+ var tw = (typeof TAILO!=="undefined" && TAILO[k]) ? TAILO[k] : null;
+ var h='<div class="gcard">'+
+  '<div class="gw-h"><span class="gw-z">'+esc(k)+'</span><span class="gw-p">'+esc(g[0])+'</span></div>'+
+  (tw?'<div class="gw-tw"><span class="gw-lab">台語</span><span class="gw-han">'+esc(tw[0])+'</span><span class="gw-rom">'+esc(tw[1])+'</span></div>':'')+
+  '<p class="gw-d">'+esc(g[1])+'</p>'+
+  '<p class="gw-e">'+esc(g[2])+'</p>'+
+  '<div class="gw-ex"><span class="gw-lab">例句　Example</span>'+
+   '<p class="gw-x">'+esc(g[3])+'</p><p class="gw-xe">'+esc(g[4])+'</p></div>'+
+  (canSpeak()?'<button class="chipbtn" id="gwSpeak">'+T("朗讀","Read aloud")+'</button>':'')+
+  '<div class="sheet-btns"><button class="sbtn primary" data-close>'+T("關閉","Close")+'</button></div>'+
+  '</div>';
+ openSheet(h);
+ var sp=document.getElementById("gwSpeak");
+ if(sp) sp.addEventListener("click",function(){ say(k+"。"+g[3],"zh-TW",0.8); });
+}
+
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest("[data-gw]");
+ if(t){ e.preventDefault(); e.stopPropagation(); showWord(t.getAttribute("data-gw")); }
+},true);
+document.addEventListener("keydown",function(e){
+ if(e.key!=="Enter"&&e.key!==" ") return;
+ var t=e.target.closest&&e.target.closest("[data-gw]");
+ if(t){ e.preventDefault(); showWord(t.getAttribute("data-gw")); }
+});
+
+/* ========== 廟宇平面圖（俯視）＋ 動線 ＋ 神明大頭貼 ========== */
+var SPOT=[
+ {x:468,y:522},   /* 0 點香   */
+ {x:300,y:374},   /* 1 放供品 */
+ {x:300,y:522},   /* 2 天公爐 */
+ {x:300,y:252},   /* 3 正殿主神 */
+ {x:471,y:252},   /* 4 龍邊   */
+ {x:129,y:252},   /* 5 虎邊   */
+ {x:110,y:120}    /* 6 後殿   */
+];
+/* 示例配置：每間廟供奉的神明不一樣 */
+var HALLGOD=[
+ {g:5,x:252,y:312},   /* 天上聖母 — 正殿 */
+ {g:4,x:129,y:330},   /* 關聖帝君 — 虎邊 */
+ {g:1,x:471,y:330},   /* 月下老人 — 龍邊 */
+ {g:3,x:240,y:112},   /* 保生大帝 — 後殿 */
+ {g:2,x:350,y:112},   /* 文昌帝君 — 後殿 */
+ {g:0,x:460,y:112}    /* 財神爺   — 後殿 */
+];
+
+function planSVG(route,done){
+ var g='', i, sp;
+ var wall='#8a6a3a', fill='#2e221a', hall='#3a2a1f';
+ g+='<rect width="600" height="640" fill="#241812"/>';
+ /* 廟埕 */
+ g+='<rect x="30" y="450" width="540" height="150" rx="6" fill="#20160f" stroke="#4a382c" stroke-width="2"/>';
+ g+='<text x="50" y="474" font-size="17" fill="#d6c6b0">'+esc(T("廟埕","Courtyard"))+'</text>';
+ /* 外牆 */
+ g+='<rect x="52" y="48" width="496" height="362" rx="5" fill="'+fill+'" stroke="'+wall+'" stroke-width="3"/>';
+ /* 殿 */
+ g+='<rect x="72" y="64" width="456" height="112" rx="4" fill="'+hall+'" stroke="'+wall+'" stroke-width="2"/>';
+ g+='<rect x="200" y="204" width="200" height="188" rx="4" fill="'+hall+'" stroke="'+wall+'" stroke-width="2"/>';
+ g+='<rect x="72" y="204" width="114" height="188" rx="4" fill="'+hall+'" stroke="'+wall+'" stroke-width="2"/>';
+ g+='<rect x="414" y="204" width="114" height="188" rx="4" fill="'+hall+'" stroke="'+wall+'" stroke-width="2"/>';
+ /* 供桌 */
+ g+='<rect x="248" y="364" width="104" height="20" rx="3" fill="#4a3528" stroke="#c79a4e" stroke-width="1.5"/>';
+ /* 殿名 */
+ g+='<text x="84" y="92" font-size="17" fill="#d6c6b0">'+esc(T("後殿","Rear hall"))+'</text>';
+ g+='<text x="208" y="228" font-size="17" fill="#d6c6b0">'+esc(T("正殿","Main hall"))+'</text>';
+ g+='<text x="80" y="228" font-size="17" fill="#d6c6b0">'+esc(T("虎邊","Tiger"))+'</text>';
+ g+='<text x="422" y="228" font-size="17" fill="#d6c6b0">'+esc(T("龍邊","Dragon"))+'</text>';
+ /* 三川門 */
+ g+='<rect x="150" y="428" width="78" height="14" rx="2" fill="#8d1a22" stroke="#c79a4e" stroke-width="1.5"/>';
+ g+='<rect x="261" y="428" width="78" height="14" rx="2" fill="#5e2018" stroke="#8a6a3a" stroke-width="1.5"/>';
+ g+='<rect x="372" y="428" width="78" height="14" rx="2" fill="#8d1a22" stroke="#c79a4e" stroke-width="1.5"/>';
+ g+='<text x="189" y="421" font-size="14" fill="#cabca9" text-anchor="middle">'+esc(T("虎門 出","Tiger out"))+'</text>';
+ g+='<text x="300" y="421" font-size="14" fill="#8a7f74" text-anchor="middle">'+esc(T("中門","Middle"))+'</text>';
+ g+='<text x="411" y="421" font-size="14" fill="#cabca9" text-anchor="middle">'+esc(T("龍門 進","Dragon in"))+'</text>';
+ /* 走過的路線 */
+ if(route.length>1){
+  var d="M";
+  for(i=0;i<route.length;i++){ sp=SPOT[route[i]]; d+=(i?" L":"")+sp.x+" "+sp.y; }
+  g+='<path d="'+d+'" fill="none" stroke="#e2b864" stroke-width="3.5" stroke-dasharray="8 6" opacity=".9"/>';
+ }
+ /* 神明大頭貼 */
+ for(i=0;i<HALLGOD.length;i++){
+  var hg=HALLGOD[i], d2=DEITIES[hg.g];
+  if(!d2) continue;
+  var ic=iconSVG(d2.icon).replace('<svg ','<svg x="'+(hg.x-15)+'" y="'+(hg.y-15)+'" width="30" height="30" ');
+  g+='<g class="hallgod'+(done?" live":"")+'" data-jgodinfo="'+hg.g+'">'+
+     '<circle cx="'+hg.x+'" cy="'+hg.y+'" r="21" fill="#1d120c" stroke="'+(done?"#fbe9bc":"#6b4a28")+'" stroke-width="2"/>'+
+     ic+
+     '<text x="'+hg.x+'" y="'+(hg.y+37)+'" font-size="13" fill="'+(done?"#fbe9bc":"#9c8d7c")+'" text-anchor="middle">'+esc(gname(d2))+'</text>'+
+     '<rect x="'+(hg.x-24)+'" y="'+(hg.y-24)+'" width="48" height="56" fill="transparent"/></g>';
+ }
+ /* 站點 */
+ for(i=0;i<SPOT.length;i++){
+  sp=SPOT[i];
+  var pos=route.indexOf(i), on=pos>=0;
+  g+='<g class="spot'+(on?" on":"")+'" data-jr="'+i+'">'+
+     '<circle cx="'+sp.x+'" cy="'+sp.y+'" r="20" fill="'+(on?"#e2b864":"#241812")+'" stroke="'+(on?"#fbe9bc":"#8a6a3a")+'" stroke-width="2.5"/>'+
+     '<text x="'+sp.x+'" y="'+(sp.y+7)+'" font-size="18" font-weight="700" fill="'+(on?"#241812":"#9c8d7c")+'" text-anchor="middle">'+(on?(pos+1):"?")+'</text>'+
+     '<circle cx="'+sp.x+'" cy="'+sp.y+'" r="29" fill="transparent"/></g>';
+ }
+ return '<svg viewBox="0 0 600 640" role="img" aria-label="'+
+   esc(T("廟宇平面圖，依序點選七個位置","Temple floor plan: tap the seven spots in order"))+'">'+g+'</svg>';
+}
+
 /* ================= 廟宇參訪流程 ================= */
 var JYI={
  shirt:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M14 8l-7 4 3 5 3-1.5V33h14V15.5l3 1.5 3-5-7-4-3 3h-6z"/></svg>',
@@ -2115,9 +2365,9 @@ var JYI={
  knee:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6h16l-1 18h-6l-1-9-1 9h-6z"/></svg>',
  short:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6h16l-1 11h-6l-1-5-1 5h-6z"/></svg>',
  swim:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M11 8h18l-2 10h-6l-1-4-1 4h-6z"/><path d="M11 8c2-1 16-1 18 0"/></svg>',
- sneak:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M6 26v-9h7l5 4 10 2c3 .5 6 1.5 6 3.5V28H6z"/><path d="M13 17l2 3M17 19l2 2"/></svg>',
- closed:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M7 27v-8c0-2 2-3 5-3h4l6 5 9 2c2 .5 3 1.5 3 3v4H7z"/></svg>',
- slip:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M8 28c0-6 1-11 4-11h16c3 0 4 5 4 11z"/><path d="M14 17c2 3 10 3 12 0"/></svg>',
+ sneak:'<svg viewBox="0 0 40 40" fill="none" stroke="#e2b864" stroke-width="1.6" stroke-linejoin="round"><path d="M6 24c0-7 2-11 7-11h3l3 4 12 3c3 .8 5 2 5 4.5V24z"/><path d="M4 24h33v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#e2b864" fill-opacity=".25"/><path d="M13 16l5 2M14 12l5 2"/></svg>',
+ closed:'<svg viewBox="0 0 40 40" fill="none" stroke="#e2b864" stroke-width="1.6" stroke-linejoin="round"><path d="M5 27c0-5 4-7 9-8 4-1 7-3 9-5h4v9c0 2 2 4 5 4H5z"/><path d="M27 27v5h6v-5"/></svg>',
+ slip:'<svg viewBox="0 0 40 40" fill="none" stroke="#e2b864" stroke-width="1.6" stroke-linejoin="round"><path d="M7 29c0-7 2-12 5-12h16c3 0 5 5 5 12z"/><path d="M11 21c4 5 14 5 18 0" stroke-width="2.4"/></svg>',
  jacket:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><path d="M14 8l-8 4v16h5v5h18v-5h5V12l-8-4-6 5z"/><path d="M20 13v20"/></svg>',
  cookie:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6"><circle cx="20" cy="20" r="12"/><circle cx="16" cy="16" r="1.6" fill="#d8ab55"/><circle cx="24" cy="18" r="1.6" fill="#d8ab55"/><circle cx="19" cy="25" r="1.6" fill="#d8ab55"/></svg>',
  candy:'<svg viewBox="0 0 40 40" fill="none" stroke="#d8ab55" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="20" cy="20" rx="8" ry="6"/><path d="M12 20l-6-4v8zM28 20l6-4v8z"/></svg>',
@@ -2142,14 +2392,14 @@ function facadeSVG(sel){
   return '<g class="bay'+(on?" on":"")+'" data-jd="'+id+'">'+g+
    '<rect x="'+(dx-12)+'" y="'+(y-12)+'" width="'+(dw+24)+'" height="'+(h+34)+'" fill="transparent"/></g>';
  }
- return '<svg viewBox="0 0 720 300" role="img" aria-label="'+
+ return '<svg viewBox="0 0 720 404" role="img" aria-label="'+
   esc(T("廟宇正面：左虎門、中門、右龍門","Temple facade: tiger door left, middle door centre, dragon door right"))+'">'+
  '<defs>'+
   '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1009"/><stop offset="1" stop-color="#2b150e"/></linearGradient>'+
   '<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dfa8" stop-opacity=".30"/><stop offset="1" stop-color="#d8ab55" stop-opacity="0"/></linearGradient>'+
   '<pattern id="tile" width="26" height="14" patternUnits="userSpaceOnUse"><path d="M0 3 Q13 15 26 3" fill="none" stroke="#5e2018" stroke-width="2"/></pattern>'+
  '</defs>'+
- '<rect width="720" height="300" fill="url(#sky)"/>'+
+ '<rect width="720" height="404" fill="url(#sky)"/>'+
  /* 燕尾脊屋頂 */
  '<path d="M24 104 Q70 118 112 72 L128 46 Q360 28 592 46 L608 72 Q650 118 696 104 L676 130 H44 Z" fill="#8d1a22" stroke="#5e2018" stroke-width="2" stroke-linejoin="round"/>'+
  '<path d="M24 104 Q70 118 112 72 L128 46 Q360 28 592 46 L608 72 Q650 118 696 104 L676 130 H44 Z" fill="url(#tile)" opacity=".55"/>'+
@@ -2181,6 +2431,28 @@ function facadeSVG(sel){
  /* 台基 */
  '<rect x="40" y="260" width="640" height="14" rx="2" fill="#3a2418" stroke="#8a6a3a" stroke-width="1.5"/>'+
  '<rect x="24" y="274" width="672" height="10" rx="2" fill="#2a1a12" stroke="#6b4a28" stroke-width="1.5"/>'+
+ /* 選中門時，神明從中門走出來 */
+ (sel==="mid" ? '<g transform="translate(0,-18)"><g class="godout">'+
+   '<ellipse cx="360" cy="300" rx="30" ry="6" fill="#000" opacity=".4"/>'+
+   '<path d="M330 298v-52c0-16 13-28 30-28s30 12 30 28v52z" fill="#8d1a22" stroke="#fbe9bc" stroke-width="2.5" stroke-linejoin="round"/>'+
+   '<path d="M345 298l15-46 15 46z" fill="#c8102e" opacity=".7"/>'+
+   '<circle cx="360" cy="222" r="18" fill="#e8c9a0" stroke="#fbe9bc" stroke-width="2"/>'+
+   '<path d="M352 230q8 16 16 0q-2 20-8 24q-6-4-8-24z" fill="#4a3528"/>'+
+   '<path d="M334 206h52v10h-52z" fill="#241a12" stroke="#fbe9bc" stroke-width="2"/>'+
+   '<path d="M338 206v-9h44v9z" fill="#241a12" stroke="#fbe9bc" stroke-width="2"/>'+
+   '<path d="M340 197h40" stroke="#fbe9bc" stroke-width="2.5"/>'+
+   '<circle cx="347" cy="211" r="2" fill="#fbe9bc"/><circle cx="360" cy="211" r="2" fill="#fbe9bc"/><circle cx="373" cy="211" r="2" fill="#fbe9bc"/>'+
+   '<path d="M330 258h-10v28M390 258h10v28" stroke="#c79a4e" stroke-width="6" stroke-linecap="round" fill="none"/>'+
+   '</g></g>' : '')+
+ /* 站在廟前的人（背影，和使用者同方向） */
+ '<ellipse cx="360" cy="390" rx="42" ry="8" fill="#000" opacity=".5"/>'+
+ '<path d="M330 388v-44c0-17 13-29 30-29s30 12 30 29v44z" fill="#7a5a3c" stroke="#c79a4e" stroke-width="2.5" stroke-linejoin="round"/>'+
+ '<path d="M330 352h-9a4 4 0 0 0-4 4v30M390 352h9a4 4 0 0 1 4 4v30" stroke="#c79a4e" stroke-width="6" stroke-linecap="round" fill="none"/>'+
+ '<circle cx="360" cy="318" r="20" fill="#a67c52" stroke="#c79a4e" stroke-width="2.5"/>'+
+ '<path d="M340 316a20 20 0 0 1 40 0c0 4-3 6-8 6h-24c-5 0-8-2-8-6z" fill="#3a2418"/>'+
+ '<text x="412" y="326" font-size="19" fill="#fbe9bc" text-anchor="middle" font-weight="600">'+esc(T("你","you"))+'</text>'+
+ '<text x="178" y="368" font-size="20" fill="#e5d8c4" text-anchor="middle">'+esc(T("← 左","← left"))+'</text>'+
+ '<text x="542" y="368" font-size="20" fill="#e5d8c4" text-anchor="middle">'+esc(T("右 →","right →"))+'</text>'+
  '</svg>';
 }
 function sillSVG(step){
@@ -2213,82 +2485,84 @@ var DRESS={
 };
 var SNACKS=[["cookie","餅乾","Cookies"],["candy","糖果","Candy"],["mochi","麻糬","Mochi"],
             ["cake","小蛋糕","Small Cakes"],["pastry","糕餅","Pastries"],["bread","麵包","Bread"]];
-var ROUTE=[["天公爐","Sky Censer","廟埕中央，先向天公行禮","In the courtyard — greet the Jade Emperor first"],
-           ["正殿主神","Main Deity","主祀神明，說明姓名住處與來意","State your name, where you live, and why you came"],
-           ["龍邊","Dragon Side","面向主神時的右手邊","On your right as you face the main deity"],
-           ["虎邊","Tiger Side","面向主神時的左手邊","On your left as you face the main deity"],
-           ["後殿","Rear Hall","最後到後殿","The rear hall last"]];
-
+var ROUTE=[
+ ["點香","Light the incense","在香火的地方點香，用手搧熄火。","Light it, then fan out the flame with your hand."],
+ ["放供品","Put down the offerings","把供品放在正殿的供桌上。","Put your offerings on the table in the main hall."],
+ ["天公爐","Sky censer","在廟埕中間，先拜天公。","In the courtyard. Greet the Jade Emperor first."],
+ ["正殿主神","Main deity","說自己的名字和住的地方。","Say your name and where you live."],
+ ["龍邊","Dragon side","面對神明的右邊。","On your right as you face the deity."],
+ ["虎邊","Tiger side","面對神明的左邊。","On your left as you face the deity."],
+ ["後殿","Rear hall","最後拜後殿。","The rear hall last."]];
 
 var WSTEP={
- w:[["先看廟方說明","Check the temple's guide",
-     "到服務處看看需要幾炷香、在哪裡上香。有些廟不使用香，也有些廟改用電子香或只合掌。",
-     "Ask at the desk how many incense sticks to use and where. Some temples don't use incense at all."],
-    ["點香、甩熄","Light it, wave it out",
-     "在蠟燭或香火處點燃，然後<b>上下輕甩</b>或用手搧熄火苗，保持香頭朝上。<b>不可以用嘴吹</b>。",
-     "Light it at the candle, then <b>shake it gently</b> or fan it with your hand. Keep the tip up. <b>Never blow it out.</b>"],
-    ["合掌行禮","Bow with the incense",
-     "雙手持香於胸前，香頭朝上，向神明<b>三鞠躬</b>。持香時手不要高過頭。",
-     "Hold the incense at chest height, tip upward, and <b>bow three times</b>. Keep your hands below head height."],
-    ["報上名來","Introduce yourself",
-     "說自己的<b>姓名、住處</b>和今天來的事。神明不知道你是誰，要先自我介紹。",
-     "Say your <b>name, where you live</b> and why you came. Introduce yourself first — the deity doesn't know you."],
-    ["插香","Place the incense",
-     "依廟方指示把香插進香爐，習慣<b>用左手</b>插。插歪了<b>不要拔起來重插</b>，那樣不禮貌。",
-     "Place it in the censer as the temple directs, traditionally with your <b>left hand</b>. If it goes in crooked, <b>leave it</b> — pulling it out to redo is impolite."],
-    ["收供品、道別","Collect and take your leave",
-     "等香燒過一段時間，依廟方指示收回供品、處理金紙，再向神明道謝離開。",
-     "After the incense has burned a while, collect your offerings as directed, handle the joss paper, thank the deity and go."]],
- f:[["想好一個問題","Settle on one question",
-     "一次只問<b>一件事</b>，而且要具體。問題太籠統，籤詩也會看不出所以然。",
-     "Ask about <b>one thing</b> at a time, and be specific. A vague question gets a vague answer."],
-    ["先參拜再問","Worship first, then ask",
-     "先完成參拜，說明姓名、住處，再說出想請示的事。",
-     "Complete the worship first — name, address — then state what you want to ask."],
-    ["擲筊請示","Cast the moon blocks",
-     "擲出<b>聖筊</b>（一正一反）表示允許。部分廟要求<b>連續三個聖筊</b>才能抽籤，規則依現場為準。",
-     "A <b>sheng jiao</b> (one up, one down) means yes. Some temples ask for <b>three in a row</b> before you may draw."],
-    ["抽籤、對籤號","Draw and check the number",
-     "抽出籤枝看籤號，再<b>擲筊確認</b>這支是不是給你的。確認後到籤櫃取對應的籤詩。",
-     "Draw a stick, read its number, then <b>cast again to confirm</b> it is the right one. Then take the matching slip."],
-    ["放回籤枝、解籤","Return the stick, read it",
-     "籤枝要<b>放回籤筒</b>。看不懂籤詩可以請廟方解籤，很多廟有志工或解籤處。",
-     "<b>Put the stick back</b>. If the poem is unclear, ask — many temples have volunteers who explain."]]
+ w:[["先看廟方的說明","Read the temple's notice",
+     "看要用<b>幾支香</b>、在哪裡上香。每間廟不一樣，有的廟不用香。",
+     "See <b>how many sticks</b> to use and where. It differs at every temple; some don't use incense."],
+    ["點香、搧熄火","Light it, fan out the flame",
+     "在蠟燭上點火，再用<b>手搧熄</b>。<b>不可以用嘴吹</b>。",
+     "Light it at the candle, then <b>fan it out with your hand</b>. <b>Never blow on it.</b>"],
+    ["三鞠躬","Bow three times",
+     "兩手拿香放在胸前，香頭朝上，向神明<b>鞠躬三次</b>。",
+     "Hold the incense at your chest, tip up, and <b>bow three times</b>."],
+    ["說名字和住的地方","Say your name and address",
+     "神明不認識你。先說自己叫什麼、住在哪裡，再說今天來做什麼。",
+     "The deity doesn't know you. Say your name, where you live, and why you came."],
+    ["插香","Put the incense in",
+     "用<b>左手</b>把香插進香爐。插歪了<b>不要拔起來</b>再插。",
+     "Place it in the censer with your <b>left hand</b>. If it leans, <b>don't pull it out</b> to redo."],
+    ["收供品、說再見","Take the offerings, say goodbye",
+     "香燒一段時間以後，收回供品，謝謝神明再離開。",
+     "After the incense has burned a while, take your offerings back, thank the deity and leave."]],
+ f:[["想一個問題","Think of one question",
+     "一次只問<b>一件事</b>。問題要清楚。",
+     "Ask about <b>one thing</b> only. Make the question clear."],
+    ["先拜拜","Worship first",
+     "先說名字和住的地方，再說要問什麼。",
+     "Say your name and address first, then what you want to ask."],
+    ["擲筊","Cast the moon blocks",
+     "一正一反是<b>聖筊</b>，表示可以。有的廟要<b>三次聖筊</b>。",
+     "One up, one down is <b>sheng jiao</b> — yes. Some temples ask for <b>three in a row</b>."],
+    ["抽籤、看號碼","Draw a stick, read the number",
+     "抽一支看號碼，再擲筊問是不是這一支。",
+     "Draw one and read its number, then cast again to ask if it is the right one."],
+    ["拿籤詩、放回籤枝","Take the slip, return the stick",
+     "籤枝要<b>放回去</b>。看不懂可以問廟裡的人。",
+     "<b>Put the stick back.</b> If you can't read the poem, ask someone at the temple."]]
 };
 
 var JYS=[
-{teach:[["廟宇是公共的信仰場所，穿著以<b>乾淨、整齊、不過於暴露</b>為原則。",
-   "A temple is a shared place of worship. The rule of thumb is <b>clean, tidy, not too revealing</b>."],
-  ["各廟規定不同，有些廟門口會貼公告。不確定就先看一眼，或問服務台。",
-   "Rules differ by temple; some post a notice at the gate. If unsure, look, or ask at the desk."],
-  ["帶一件<b>外套</b>最保險，穿得清涼時披上就能進去。",
-   "Bringing a <b>jacket</b> is the safest move — throw it on if you are dressed for the beach."]],k:"dress",t:["一　衣著","1　What to Wear"],
+{teach:[["廟是大家拜拜的地方。穿<b>乾淨、整齊</b>的衣服就好。",
+   "A temple is a place where everyone comes to worship. <b>Clean and tidy</b> clothes are enough."],
+  ["每間廟的規定不一樣。門口常常有說明。",
+   "Every temple has its own rules. There is often a notice at the door."],
+  ["帶一件<b>外套</b>最方便。衣服穿得少的時候，穿上就可以進去。",
+   "A <b>jacket</b> is handy. If you are dressed lightly, put it on and you can go in."]],k:"dress",t:["一　衣著","1　What to Wear"],
  lead:["進廟之前，先看看自己今天穿什麼。",
        "Before you go in, look at what you are wearing."]},
-{teach:[["供品<b>不一定</b>要鮮花、茶或酒。帶自己喜歡吃的零食就可以。",
-   "Offerings do <b>not</b> have to be flowers, tea or wine. Snacks you like are fine."],
-  ["份數取<b>單數</b>——一、三、五份都行。",
-   "Bring an <b>odd number</b> of portions — one, three or five."],
-  ["拜完要自己<b>收回來吃完</b>，不要留在供桌上浪費。",
-   "Afterwards you <b>take it back and finish it</b>. Don't leave it to go to waste."]],k:"offer",t:["二　供品","2　Offerings"],
+{teach:[["不用準備鮮花、茶、酒。帶自己喜歡的<b>零食</b>就可以。",
+   "You don't need flowers, tea or wine. <b>Snacks</b> you like are fine."],
+  ["要帶<b>單數</b>：三份或五份。",
+   "Bring an <b>odd number</b>: three or five."]],k:"offer",t:["二　供品","2　Offerings"],
  lead:["要帶什麼去拜？",
        "What should you bring?"]},
-{teach:[["面向廟門時，<b>右手邊是龍門，左手邊是虎門</b>。",
-   "Facing the temple, the <b>dragon door is on your right, the tiger door on your left</b>."],
-  ["習慣上<b>從龍門進、虎門出</b>，取「入龍喉、出虎口」的意思。",
-   "The custom is to <b>enter by the dragon and leave by the tiger</b> — “in at the dragon’s throat, out at the tiger’s mouth.”"],
-  ["<b>中門</b>多半保留給神明或祭典使用，平常香客不走。",
-   "The <b>middle door</b> is usually reserved for deities or ceremonies, not everyday visitors."],
-  ["門檻要<b>跨過去</b>，腳不要踩在上面。門檻高的廟宇要注意腳下。",
-   "<b>Step over</b> the threshold, never on it. Watch your footing where it is high."]],k:"enter",t:["三　入廟","3　Going In"],
+{teach:[["站在廟外面，看著廟門。<b>右邊是龍門，左邊是虎門</b>。",
+   "Stand outside and face the temple. The <b>dragon door is on the right, the tiger door on the left</b>."],
+  ["進去走<b>龍門</b>，出來走<b>虎門</b>。",
+   "Go in through the <b>dragon door</b>. Come out through the <b>tiger door</b>."],
+  ["<b>中門</b>是神明走的，我們不走。",
+   "The <b>middle door</b> is for the gods. People don't use it."],
+  ["門檻要<b>跨過去</b>，不可以踩。",
+   "<b>Step over</b> the threshold. Don't step on it."]],k:"enter",t:["三　入廟","3　Going In"],
  lead:["廟門有三道，該走哪一道？",
        "There are three doorways. Which one do you use?"]},
-{teach:[["拜拜有先後順序：先敬<b>天公</b>，再拜正殿<b>主神</b>，然後兩側配祀，最後後殿。",
-   "Worship follows an order: the <b>Jade Emperor</b> first, then the <b>main deity</b>, then the side halls, then the rear hall."],
-  ["站在正殿面向主神時，<b>右手邊是龍邊，左手邊是虎邊</b>。",
-   "Facing the main deity, the <b>dragon side is on your right, the tiger side on your left</b>."],
-  ["每間廟格局不同，實際路線以<b>現場指示</b>為準。",
-   "Temples are laid out differently. Follow the <b>signs on site</b>."]],k:"route",t:["四　動線","4　The Route"],
+{teach:[["先<b>點香</b>，再開始拜。",
+   "<b>Light the incense</b> first, then start."],
+  ["供品放在正殿的<b>供桌</b>上。",
+   "Put the offerings on the <b>table</b> in the main hall."],
+  ["順序是：<b>天公爐 → 正殿 → 龍邊 → 虎邊 → 後殿</b>。",
+   "The order is: <b>sky censer → main hall → dragon side → tiger side → rear hall</b>."],
+  ["每間廟不一樣，看現場的說明。",
+   "Every temple is different. Follow the signs there."]],k:"route",t:["四　動線","4　The Route"],
  lead:["拜拜有先後順序。",
        "Worship follows an order."]},
 {teach:[["廟裡的動作有固定順序。先看一遍，再進去實際操作。",
@@ -2306,18 +2580,20 @@ var JYS=[
 ];
 
 function jyEl(id){return document.getElementById(id);}
+function B(zh,en){ return '<span class="z">'+zh+'</span><span class="e">'+en+'</span>'; }
 function jyCard(on,ico,zh,en,ds){
  return '<button class="jcard'+(on?" on":"")+'"'+(ds||"")+'>'+JYI[ico]+
-  '<span class="cn">'+esc(T(zh,en))+'</span>'+(LANG==="en"?"":'<span class="ce">'+esc(en)+'</span>')+'</button>';
+  '<span class="cn">'+esc(zh)+'</span><span class="ce">'+esc(en)+'</span></button>';
 }
 function jyFb(kind,zh,en){
- return '<div class="jfb '+kind+'"><span class="fi">'+(kind==="ok"?"✓":"!")+'</span><span>'+T(zh,en)+'</span></div>';
+ var ic = kind==="ok" ? "\u2713" : kind==="god" ? "\u795e" : "!";
+ return '<div class="jfb '+kind+'"><span class="fi">'+ic+'</span><span class="bi">'+B(zh,en)+'</span></div>';
 }
 
 function jyRender(){
  var s=JYS[JY.i], b=jyEl("jyBody"), fb=jyEl("jyFb"), h="", f="";
  jyEl("jyTitle").textContent=T(s.t[0],s.t[1]);
- jyEl("jyLead").innerHTML=T(s.lead[0],s.lead[1]);
+ jyEl("jyLead").innerHTML='<span class="bi">'+B(s.lead[0],s.lead[1])+'</span>';
  var pp=""; for(var p=0;p<JYS.length;p++) pp+='<i class="'+(p<JY.i?"done":p===JY.i?"on":"")+'"></i>';
  jyEl("jyPips").innerHTML=pp;
  if(JY.i>JY.max) JY.max=JY.i;
@@ -2330,11 +2606,11 @@ function jyRender(){
  jyEl("jyNav").innerHTML=nv;
  jyEl("jyNote").innerHTML="";
  if(s.teach){ h+='<div class="jteach">';
-  for(var tz=0;tz<s.teach.length;tz++) h+='<p>'+T(s.teach[tz][0],s.teach[tz][1])+'</p>';
+  for(var tz=0;tz<s.teach.length;tz++) h+='<p class="bi">'+B(s.teach[tz][0],s.teach[tz][1])+'</p>';
   h+='</div>'; }
  var tryLab = s.k==="pray" ? ["選一位神明","Choose a deity"]
    : s.k==="steps" ? ["跟著看一遍","Step through it"] : ["試一試","Try it"];
- h+='<div class="jtry">'+T(tryLab[0],tryLab[1])+'</div>';
+ h+='<div class="jtry">'+tryLab[0]+'　'+tryLab[1]+'</div>';
 
  if(s.k==="dress"){
   var grp=[["top",["上衣","Top"]],["bot",["下身","Bottom"]],["shoe",["鞋子","Shoes"]]];
@@ -2351,12 +2627,12 @@ function jyRender(){
   if(d.top!=null&&d.bot!=null&&d.shoe!=null){
    var ex=DRESS.top[d.top][3]+DRESS.bot[d.bot][3], sl=DRESS.shoe[d.shoe][3];
    if(d.jacket&&ex>0) ex-=1;
-   if(ex>=2) f=jyFb("warn","這一身在廟裡可能會被請你加件衣服。<b>披上外套</b>或換成長一點的款式就可以了。各廟規定不同，門口通常會有公告。",
-     "Staff may ask you to cover up. <b>Add a jacket</b> or choose something longer. Rules differ by temple; look for a notice at the gate.");
-   else if(ex===1||sl===1) f=jyFb("warn","可以進去，不過<b>整齊一點</b>比較合適。短褲和拖鞋在部分廟宇會被勸阻。",
-     "You can go in, but something <b>tidier</b> is better. Some temples discourage shorts and slippers.");
-   else f=jyFb("ok","這樣很合適。乾淨、整齊、不過於暴露，就是最安全的選擇。",
-     "This works well. Clean, tidy and not too revealing is always a safe choice.");
+   if(ex>=2) f=jyFb("warn","這樣穿進去，廟方可能會請你<b>加件衣服</b>。穿上外套，或換長一點的衣服。",
+     "Dressed like this, staff may ask you to <b>cover up</b>. Put on a jacket, or wear something longer.");
+   else if(ex===1||sl===1) f=jyFb("warn","可以進去，不過穿得<b>整齊一點</b>比較好。有些廟不喜歡短褲和拖鞋。",
+     "You can go in, but something <b>tidier</b> is better. Some temples don't like shorts or slippers.");
+   else f=jyFb("ok","很好。乾淨、整齊，這樣就可以。",
+     "Good. Clean and tidy — that works.");
   }
  }
 
@@ -2366,17 +2642,19 @@ function jyRender(){
    h+=jyCard(JY.offer.indexOf(n)>=0,SNACKS[n][0],SNACKS[n][1],SNACKS[n][2],' data-jsnack="'+n+'"');
   h+='</div>';
   var c=JY.offer.length, odd=c%2===1;
+  var good=(c===3||c===5);
   h+='<div class="jcount">'+T("目前","Now")+'<b>'+c+'</b>'+T("份","portions")+
-     (c?'<span class="'+(odd?"odd":"even")+'">'+(odd?T("單數 ✓","odd ✓"):T("雙數 ✗","even ✗"))+'</span>':'')+'</div>';
+     (c?'<span class="'+(good?"odd":"even")+'">'+(good?"✓":"✗")+'</span>':'')+
+     '<span style="font-size:12px;color:#9c8d7c;margin-left:auto">'+T("要三份或五份","three or five")+'</span></div>';
   if(c===0) f="";
-  else if(!odd) f=jyFb("warn","拜拜的份數習慣取<b>單數</b>。再加一份或拿掉一份，湊成一、三或五份。",
-    "Offerings are counted in <b>odd numbers</b>. Add or remove one to make it one, three or five.");
-  else if(c>5) f=jyFb("warn","單數沒錯，但<b>太多了</b>。拜完要自己吃完，帶一到五份就夠。",
-    "Odd is right, but that's <b>a lot</b>. You take it home and eat it afterwards — one to five is plenty.");
-  else f=jyFb("ok","份數剛好。記得拜完要<b>收回來吃完</b>，不要留在供桌上浪費。",
-    "Good amount. Remember to <b>take it back and finish it</b> — don't leave it to go to waste.");
-  jyEl("jyNote").innerHTML=T("金紙與鮮花、茶酒要不要帶、怎麼擺，依各廟規定，入口處通常有說明或可詢問服務台。",
-    "Whether to bring joss paper, flowers, tea or wine — and where to put them — depends on the temple. Ask at the desk.");
+  else if(c===1) f=jyFb("warn","要<b>三份</b>或<b>五份</b>。一份太少了。",
+    "You need <b>three</b> or <b>five</b>. One is too few.");
+  else if(!odd) f=jyFb("warn","要<b>單數</b>。再加一份或拿掉一份，變成三份或五份。",
+    "It must be an <b>odd number</b>. Add or remove one to make it three or five.");
+  else if(c>5) f=jyFb("warn","<b>太多了</b>。三份或五份就夠。",
+    "That's <b>too many</b>. Three or five is enough.");
+  else f=jyFb("ok","份數剛好。",
+    "That's the right amount.");
  }
 
  if(s.k==="enter"){
@@ -2388,12 +2666,12 @@ function jyRender(){
        '<span'+(JY.door==="dragon"?' class="on"':'')+'>'+T("龍門 · 進","Dragon · enter")+'</span>'+
      '</div>'+
      '<p class="jhelp">'+T("點廟門上的門洞選擇。","Tap a doorway on the temple above.")+'</p>';
-  if(JY.door==="dragon") f=jyFb("ok","對了。面向廟門時<b>龍門在右手邊</b>，從龍門進、虎門出。",
-    "Correct. Facing the temple, the <b>dragon door is on your right</b>. Enter by the dragon, leave by the tiger.");
-  else if(JY.door==="tiger") f=jyFb("warn","虎門是<b>出來</b>用的。進去請走右手邊的龍門。",
-    "The tiger door is for <b>leaving</b>. Go in by the dragon door on your right.");
-  else if(JY.door==="mid") f=jyFb("warn","中門平常<b>不開放香客走</b>。請改走右手邊的龍門。",
-    "The middle door is <b>not for everyday visitors</b>. Use the dragon door on your right.");
+  if(JY.door==="dragon") f=jyFb("ok","對了，<b>龍門</b>在你的右邊，從這裡進去。",
+    "Right. The <b>dragon door</b> is on your right. Go in here.");
+  else if(JY.door==="tiger") f=jyFb("warn","虎門是<b>出來</b>的時候走的。進去要走右邊的龍門。",
+    "The tiger door is for <b>going out</b>. Go in through the dragon door on the right.");
+  else if(JY.door==="mid") f=jyFb("god","「這道門是<b>我</b>走的。你走右邊的<b>龍門</b>。」",
+    "\u201cThis door is <b>mine</b>. You go in through the <b>dragon door</b> on the right.\u201d");
   if(JY.door){
    h+='<div class="jgroup" style="margin-top:16px"><div class="jglab">'+T("接著跨門檻","Now the threshold")+'</div>'+
       '<div class="sill">'+sillSVG(JY.sill==="over"?"over":"on")+'</div>'+
@@ -2401,46 +2679,51 @@ function jyRender(){
       '<button class="jcard'+(JY.sill==="over"?" on":"")+'" data-jsill="over" style="flex-direction:row;gap:8px;justify-content:center"><span class="cn">'+T("跨過去","Step over")+'</span></button>'+
       '<button class="jcard'+(JY.sill==="on"?" on":"")+'" data-jsill="on" style="flex-direction:row;gap:8px;justify-content:center"><span class="cn">'+T("踩上去","Step on it")+'</span></button>'+
       '</div></div>';
-   if(JY.sill==="over") f+=jyFb("ok","門檻要<b>跨過去</b>。門檻高的廟宇要注意腳下，長裙也要留意。",
-     "<b>Step over</b> it. Watch your footing where it is high, and mind long skirts.");
-   else if(JY.sill==="on") f+=jyFb("warn","門檻<b>不能踩</b>。傳統上門檻有守護的意思，踩上去是失禮的。",
-     "Don't <b>step on</b> it. The threshold is traditionally seen as protective; standing on it is impolite.");
+   if(JY.sill==="over") f+=jyFb("ok","對了，門檻要<b>跨過去</b>。",
+     "Right — <b>step over</b> it.");
+   else if(JY.sill==="on") f+=jyFb("warn","門檻<b>不可以踩</b>。要跨過去。",
+     "You must <b>not step on</b> the threshold. Step over it.");
   }
-  jyEl("jyNote").innerHTML=T("每間廟的格局與規定不同，門口通常有公告，也可以問服務台。",
-    "Layouts and rules vary. There is usually a notice at the gate, and you can ask at the desk.");
+  jyEl("jyNote").innerHTML=T("每間廟不一樣，門口常常有說明。","Every temple is different. There is often a notice at the door.");
  }
  if(s.k==="route"){
+  var doneR = JY.route.length===ROUTE.length;
+  var rightR = doneR; for(var q0=0;q0<ROUTE.length;q0++) if(JY.route[q0]!==q0) rightR=false;
+  h+='<p class="jhelp">'+T("從下面的廟埕開始，依序點選七個位置。","Start at the courtyard below. Tap the seven spots in order.")+'</p>'+
+     '<div class="plan">'+planSVG(JY.route,rightR)+'</div>';
   h+='<div class="jroute">';
   for(var r=0;r<ROUTE.length;r++){
    var pos=JY.route.indexOf(r), picked=pos>=0, bad=picked&&pos!==r;
    h+='<button class="jstop'+(picked?(bad?" bad":" on"):"")+'" data-jr="'+r+'">'+
-      '<span class="num">'+(picked?(pos+1):"·")+'</span><span><span class="sn">'+esc(T(ROUTE[r][0],ROUTE[r][1]))+'</span><br>'+
-      '<span class="se">'+esc(T(ROUTE[r][2],ROUTE[r][3]))+'</span></span></button>';
+      '<span class="num">'+(picked?(pos+1):"·")+'</span><span><span class="sn">'+esc(ROUTE[r][0])+'　'+esc(ROUTE[r][1])+'</span><br>'+
+      '<span class="se">'+esc(ROUTE[r][2])+'</span><br><span class="se en">'+esc(ROUTE[r][3])+'</span></span></button>';
   }
   h+='</div>';
-  if(JY.route.length===ROUTE.length){
-   var right=true; for(var q=0;q<ROUTE.length;q++) if(JY.route[q]!==q) right=false;
-   if(right) f=jyFb("ok","順序對了：<b>天公爐 → 正殿 → 龍邊 → 虎邊 → 後殿</b>。先敬天公，再拜主神，最後配祀。實際路線仍以各廟指示為準。",
-     "Right: <b>sky censer → main hall → dragon side → tiger side → rear hall</b>. Heaven first, then the main deity, then the side halls. Follow each temple's own signs.");
-   else f=jyFb("warn","順序還不對。常見的走法是<b>先拜天公爐</b>，再進正殿拜主神，然後龍邊、虎邊，最後後殿。再點一次重排。",
-     "Not quite. The usual order is the <b>sky censer first</b>, then the main deity, then the dragon side, the tiger side, and the rear hall. Tap again to redo.");
-  } else if(JY.route.length) f=jyFb("warn",T("已選 ","Chosen ")+JY.route.length+T(" 站，繼續點選。"," of 5 — keep going."),
-     "Chosen "+JY.route.length+" of 5 — keep going.");
+  if(doneR){
+   if(rightR) f=jyFb("ok","順序對了。先點香、放供品，再拜天公，然後正殿、龍邊、虎邊、後殿。",
+     "Right. Light the incense, put down the offerings, then the sky censer, main hall, dragon side, tiger side, rear hall.");
+   else f=jyFb("warn","順序不對。再點一次，重新排。",
+     "Wrong order. Tap again to start over.");
+  } else if(JY.route.length) f=jyFb("warn","已經選了 "+JY.route.length+" 個，還有 "+(ROUTE.length-JY.route.length)+" 個。",
+     "You have chosen "+JY.route.length+". "+(ROUTE.length-JY.route.length)+" to go.");
+  if(rightR) jyEl("jyNote").innerHTML=T("圖上的紅點是常見的神明位置，點看看。每間廟供奉的神明不一樣。",
+    "The red dots show where deities are often placed. Tap one. Every temple is different.");
+  else jyEl("jyNote").innerHTML=T("每間廟的格局不一樣，實際走法看現場的說明。",
+    "Every temple is laid out differently. Follow the signs on site.");
  }
-
  if(s.k==="steps"){
   var tabs=[["w","拜拜","Worship"],["f","求籤","Fortune Sticks"]];
   h+='<div class="jtabs">';
   for(var tb=0;tb<tabs.length;tb++)
    h+='<button data-jtab="'+tabs[tb][0]+'" class="'+(JY.tab===tabs[tb][0]?"on":"")+'">'+
-      esc(T(tabs[tb][1],tabs[tb][2]))+(LANG==="en"?'':'<span class="te">'+esc(tabs[tb][2])+'</span>')+'</button>';
+      esc(tabs[tb][1])+'<span class="te">'+esc(tabs[tb][2])+'</span></button>';
   h+='</div>';
   var list=WSTEP[JY.tab], st=list[JY.step];
   var sp=""; for(var pz=0;pz<list.length;pz++) sp+='<i class="'+(pz<=JY.step?"on":"")+'"></i>';
   h+='<div class="sprog">'+sp+'</div>';
   h+='<div class="scard"><div class="sno">'+T("步驟","STEP")+' '+(JY.step+1)+' / '+list.length+'</div>'+
-     '<h4>'+esc(T(st[0],st[1]))+'</h4>'+(LANG==="en"?'':'<div class="sh-e">'+esc(st[1])+'</div>')+
-     '<p>'+T(st[2],st[3])+'</p>'+(LANG==="en"?'':'<p class="en">'+st[3]+'</p>')+'</div>';
+     '<h4>'+esc(st[0])+'</h4><div class="sh-e">'+esc(st[1])+'</div>'+
+     '<p>'+st[2]+'</p><p class="en">'+st[3]+'</p></div>';
   h+='<div class="sbtns">'+
      '<button data-jstep="-1"'+(JY.step===0?" disabled":"")+'>'+T("上一步","Previous")+'</button>'+
      '<button data-jstep="1"'+(JY.step===list.length-1?" disabled":"")+'>'+T("下一步","Next")+'</button></div>';
@@ -2461,6 +2744,7 @@ function jyRender(){
  }
 
  b.innerHTML=h; fb.innerHTML=f;
+ try{ jyGloss(b); jyGloss(fb); jyGloss(jyEl("jyLead")); jyGloss(jyEl("jyNote")); }catch(eg){}
  if(f && jyRender._last!==f){ jyRender._last=f;
   setTimeout(function(){ var r=fb.getBoundingClientRect();
    if(r.bottom>innerHeight-70) fb.scrollIntoView({block:"end",behavior:"smooth"}); },40); }
@@ -2476,7 +2760,7 @@ function jyRender(){
 function jyReady(){
  var k=JYS[JY.i].k, d=JY.dress;
  if(k==="dress") return d.top!=null&&d.bot!=null&&d.shoe!=null;
- if(k==="offer") return JY.offer.length>0 && JY.offer.length%2===1 && JY.offer.length<=5;
+ if(k==="offer") return JY.offer.length===3 || JY.offer.length===5;
  if(k==="steps") return JY.wEnd;
  if(k==="enter") return JY.door==="dragon" && JY.sill==="over";
  if(k==="route"){ if(JY.route.length!==ROUTE.length) return false;
@@ -2486,7 +2770,7 @@ function jyReady(){
 function jyBind(){
  var b=jyEl("jyBody");
  b.onclick=function(e){
-  var t=e.target.closest("button,[data-jd]"); if(!t) return;
+  var t=e.target.closest("button,[data-jd],[data-jr],[data-jgodinfo]"); if(!t) return;
   if(t.dataset.jg!=null){ JY.dress[t.dataset.jg]=+t.dataset.ji; sfx("tick"); }
   else if(t.dataset.jj){ JY.dress.jacket=!JY.dress.jacket; sfx("tick"); }
   else if(t.dataset.jsnack!=null){ var n=+t.dataset.jsnack, p=JY.offer.indexOf(n);
@@ -2498,6 +2782,7 @@ function jyBind(){
   else if(t.dataset.jtab){ JY.tab=t.dataset.jtab; JY.step=0; sfx("tick"); }
   else if(t.dataset.jstep){ var d2=+t.dataset.jstep, L2=WSTEP[JY.tab].length;
     JY.step=Math.max(0,Math.min(L2-1,JY.step+d2)); sfx("tick"); }
+  else if(t.dataset.jgodinfo!=null){ jyEl("journey").hidden=true; showGods(+t.dataset.jgodinfo); return; }
   else if(t.dataset.jgod!=null){ var gi=+t.dataset.jgod;
     jyEl("journey").hidden=true; openAltar(DEITIES[gi]); return; }
   else return;
